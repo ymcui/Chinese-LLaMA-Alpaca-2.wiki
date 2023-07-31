@@ -19,7 +19,7 @@
   - [Online Conversion (Colab)](./online_conversion_en)
   - [Manual Conversion](./manual_conversion_en)
 - **Model Quantization, Inference and Deployment**
-  - [llama.cpp](./llamacpp_zh)
+  - [llama.cpp](./llamacpp_en)
   - [🤗transformers](./inference_with_transformers_en)
   - [OpenAI API Calls](./api_calls_en)
 - **System Performance**
