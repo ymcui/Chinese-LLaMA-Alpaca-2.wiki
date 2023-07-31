@@ -25,6 +25,6 @@
 - **System Performance**
   - [C-Eval Evaluation Script](./ceval_en) 
 - **Training Scripts**
-  - [Pre-training](./pt_scripts_zh)
-  - [Instruction fine-tuning](./sft_scripts_zh)
+  - [Pre-training](./pt_scripts_en)
+  - [Instruction fine-tuning](./sft_scripts_en)
 - [**FAQ**](./faq_en)
