@@ -45,7 +45,7 @@ Since the Alpaca-2 launched by this project uses the instruction template of Lla
 # temporary script to chat with Chinese Alpaca-2 model
 # usage: ./chat.sh alpaca2-ggml-model-path your-first-instruction
 
-SYSTEM='你是一个乐于助人的助手。'
+SYSTEM='You are a helpful assistant. 你是一个乐于助人的助手。'
 FIRST_INSTRUCTION=$2
 
 ./main -m $1 \
