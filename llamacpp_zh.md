@@ -49,7 +49,7 @@ $ ./quantize ./zh-models/7B/ggml-model-f16.bin ./zh-models/7B/ggml-model-q4_0.bi
 # temporary script to chat with Chinese Alpaca-2 model
 # usage: ./chat.sh alpaca2-ggml-model-path your-first-instruction
 
-SYSTEM='你是一个乐于助人的助手。'
+SYSTEM='You are a helpful assistant. 你是一个乐于助人的助手。'
 FIRST_INSTRUCTION=$2
 
 ./main -m $1 \
