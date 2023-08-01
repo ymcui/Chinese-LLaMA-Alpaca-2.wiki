@@ -36,6 +36,7 @@ python scripts/inference/inference_hf.py \
 * `--gpus {gpu_ids}`：指定使用的GPU设备编号，默认为0。如使用多张GPU，以逗号分隔，如`0,1,2`
 * `--alpha {alpha}`：使用NTK方法拓展上下文长度的系数，可以提升可处理的输入长度。默认为1。如果不知道怎么设置，可以保持默认值，或设为`"auto"`
 * `--load_in_8bit`：使用8bit方式加载模型，降低显存占用
+* `--system_prompt {system_prompt}`：指定system prompt，默认为[alpaca-2.txt](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/blob/main/prompts/alpaca-2.txt)中的内容。
 
 ### Web图形界面交互形式
 
