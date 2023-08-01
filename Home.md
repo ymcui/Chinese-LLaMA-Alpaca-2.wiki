@@ -6,3 +6,5 @@
 ## English Docs
 
 For English Wiki, please check the sidebar on the right side. 👉🏻
+
+*Note: Some of the English docs are automatically translated from Chinese docs using GPT-4.*
