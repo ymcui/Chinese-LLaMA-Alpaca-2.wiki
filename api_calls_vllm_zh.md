@@ -1,4 +1,4 @@
-# 仿OpenAI API调用 (vLLM部署后端)
+## 仿OpenAI API调用 (vLLM部署后端)
 
 > 更加详细的OPENAI API信息：<https://platform.openai.com/docs/api-reference>
 
@@ -6,7 +6,7 @@
 
 本实现基于[vLLM](https://github.com/vllm-project/vllm)部署LLM后端服务，暂不支持加载LoRA模型、仅CPU部署和使用8bit推理。
 
-## 部署方式
+### 部署方式
 
 安装依赖
 ``` shell
@@ -18,23 +18,22 @@ pip install fastapi uvicorn shortuuid vllm
 python scripts/openai_server_demo/openai_api_server_vllm.py --model /path/to/base_model --tokenizer-mode slow --served-model-name chinese-llama-alpaca
 ```
 
-### 参数说明
+参数说明
 
-`--model {base_model}`: 存放HF格式的LLaMA-2模型权重和配置文件的目录，可以是合并后的中文Alpaca-2模型
+- `--model {base_model}`: 存放HF格式的LLaMA-2模型权重和配置文件的目录，可以是合并后的中文Alpaca-2模型
 
-`--tokenizer {tokenizer_path}`: 存放对应tokenizer的目录。若不提供此参数，则其默认值与`--base_model`相同
+- `--tokenizer {tokenizer_path}`: 存放对应tokenizer的目录。若不提供此参数，则其默认值与`--base_model`相同
 
-`--tokenizer-mode {tokenizer-mode}`: tokenizer的模式。使用基于LLaMA/LLaMa-2的模型时，固定为`slow`
+- `--tokenizer-mode {tokenizer-mode}`: tokenizer的模式。使用基于LLaMA/LLaMa-2的模型时，固定为`slow`
 
-`--tensor_parallel_size {tensor_parallel_size}`: 使用的GPU数量。默认为1
+- `--tensor_parallel_size {tensor_parallel_size}`: 使用的GPU数量。默认为1
 
-`--served-model-name {served-model-name}`: API中使用的模型名。若使用中文Alpaca-2系列模型，模型名中务必包含`chinese-llama-alpaca-2`
+- `--served-model-name {served-model-name}`: API中使用的模型名。若使用中文Alpaca-2系列模型，模型名中务必包含`chinese-llama-alpaca-2`
 
-`--host {host_name}`: 部署服务的host name。默认值是`localhost`
+- `--host {host_name}`: 部署服务的host name。默认值是`localhost`
 
-`--prot {port}`: 部署服务的端口号。默认值是`8000`
+- `--prot {port}`: 部署服务的端口号。默认值是`8000`
 
-## API文档
 
 ### 文字接龙（completion）
 
@@ -111,23 +110,23 @@ json返回体：
 
 > 有关Decoding策略，更加详细的细节可以参考 <https://towardsdatascience.com/the-three-decoding-methods-for-nlp-23ca59cb1e9d> 该文章详细讲述了三种LLaMA会用到的Decoding策略：Greedy Decoding、Random Sampling 和 Beam Search，Decoding策略是top_k、top_p、temperature等高级参数的基础。
 
-`prompt`: 生成文字接龙（completion）的提示。
+- `prompt`: 生成文字接龙（completion）的提示。
 
-`max_tokens`: 新生成的句子的token长度。
+- `max_tokens`: 新生成的句子的token长度。
 
-`temperature`: 在0和2之间选择的采样温度。较高的值如0.8会使输出更加随机，而较低的值如0.2则会使其输出更具有确定性。temperature越高，使用随机采样最为decoding的概率越大。
+- `temperature`: 在0和2之间选择的采样温度。较高的值如0.8会使输出更加随机，而较低的值如0.2则会使其输出更具有确定性。temperature越高，使用随机采样最为decoding的概率越大。
 
-`use_beam_search`: 使用束搜索（beam search）。默认为`False`，即启用随机采样策略（random sampling）
+- `use_beam_search`: 使用束搜索（beam search）。默认为`False`，即启用随机采样策略（random sampling）
 
-`n`: 输出序列的数量，默认为1
+- `n`: 输出序列的数量，默认为1
 
-`best_of`: 当搜索策略为束搜索（beam search）时，该参数为在束搜索（beam search）中所使用的束个数。默认和`n`相同
+- `best_of`: 当搜索策略为束搜索（beam search）时，该参数为在束搜索（beam search）中所使用的束个数。默认和`n`相同
 
-`top_k`: 在随机采样（random sampling）时，前top_k高概率的token将作为候选token被随机采样。
+- `top_k`: 在随机采样（random sampling）时，前top_k高概率的token将作为候选token被随机采样。
 
-`top_p`: 在随机采样（random sampling）时，累积概率超过top_p的token将作为候选token被随机采样，越低随机性越大，举个例子，当top_p设定为0.6时，概率前5的token概率分别为{0.23, 0.20, 0.18, 0.11, 0.10}时，前三个token的累积概率为0.61，那么第4个token将被过滤掉，只有前三的token将作为候选token被随机采样。
+- `top_p`: 在随机采样（random sampling）时，累积概率超过top_p的token将作为候选token被随机采样，越低随机性越大，举个例子，当top_p设定为0.6时，概率前5的token概率分别为{0.23, 0.20, 0.18, 0.11, 0.10}时，前三个token的累积概率为0.61，那么第4个token将被过滤掉，只有前三的token将作为候选token被随机采样。
 
-`presence_penalty`: 重复惩罚，取值范围-2 ~ 2，默认值为0。值大于0表示鼓励模型使用新的token，反之鼓励重复。
+- `presence_penalty`: 重复惩罚，取值范围-2 ~ 2，默认值为0。值大于0表示鼓励模型使用新的token，反之鼓励重复。
 
 
 ### 聊天（chat completion）
@@ -209,20 +208,20 @@ json返回体：
 
 #### 聊天接口高级参数说明
 
-`prompt`: 生成文字接龙（completion）的提示。
+- `prompt`: 生成文字接龙（completion）的提示。
 
-`max_tokens`: 新生成的句子的token长度。
+- `max_tokens`: 新生成的句子的token长度。
 
-`temperature`: 在0和2之间选择的采样温度。较高的值如0.8会使输出更加随机，而较低的值如0.2则会使其输出更具有确定性。temperature越高，使用随机采样最为decoding的概率越大。
+- `temperature`: 在0和2之间选择的采样温度。较高的值如0.8会使输出更加随机，而较低的值如0.2则会使其输出更具有确定性。temperature越高，使用随机采样最为decoding的概率越大。
 
-`use_beam_search`: 使用束搜索（beam search）。默认为`False`，即启用随机采样策略（random sampling）
+- `use_beam_search`: 使用束搜索（beam search）。默认为`False`，即启用随机采样策略（random sampling）
 
-`n`: 输出序列的数量，默认为1
+- `n`: 输出序列的数量，默认为1
 
-`best_of`: 当搜索策略为束搜索（beam search）时，该参数为在束搜索（beam search）中所使用的束个数。默认和`n`相同
+- `best_of`: 当搜索策略为束搜索（beam search）时，该参数为在束搜索（beam search）中所使用的束个数。默认和`n`相同
 
-`top_k`: 在随机采样（random sampling）时，前top_k高概率的token将作为候选token被随机采样。
+- `top_k`: 在随机采样（random sampling）时，前top_k高概率的token将作为候选token被随机采样。
 
-`top_p`: 在随机采样（random sampling）时，累积概率超过top_p的token将作为候选token被随机采样，越低随机性越大，举个例子，当top_p设定为0.6时，概率前5的token概率分别为{0.23, 0.20, 0.18, 0.11, 0.10}时，前三个token的累积概率为0.61，那么第4个token将被过滤掉，只有前三的token将作为候选token被随机采样。
+- `top_p`: 在随机采样（random sampling）时，累积概率超过top_p的token将作为候选token被随机采样，越低随机性越大，举个例子，当top_p设定为0.6时，概率前5的token概率分别为{0.23, 0.20, 0.18, 0.11, 0.10}时，前三个token的累积概率为0.61，那么第4个token将被过滤掉，只有前三的token将作为候选token被随机采样。
 
-`presence_penalty`: 重复惩罚，取值范围-2 ~ 2，默认值为0。值大于0表示鼓励模型使用新的token，反之鼓励重复。
+- `presence_penalty`: 重复惩罚，取值范围-2 ~ 2，默认值为0。值大于0表示鼓励模型使用新的token，反之鼓励重复。
