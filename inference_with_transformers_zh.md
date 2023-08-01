@@ -70,6 +70,7 @@ python scripts/inference/gradio_demo.py --base_model path_to_merged_alpaca2_hf_d
 * `--alpha {alpha}`：使用NTK方法拓展上下文长度的系数，可以提升有效上下文长度。默认为1。如果不知道怎么设置，可以保持默认值，或设为`"auto"`。关于取值对性能的影响可参考[#23](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/discussions/23)
 * `--load_in_8bit`：使用8bit方式加载模型
 * `--max_memory`：多轮对话历史中存储的最大序列长度（以token计），默认1024
+* `--system_prompt {system_prompt}`：指定system prompt，默认为[alpaca-2.txt](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/blob/main/prompts/alpaca-2.txt)中的内容。
 
 
 ### 注意事项
