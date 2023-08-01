@@ -23,6 +23,22 @@ python scripts/inference/inference_hf.py \
     --interactive
 ```
 
+This method also supports use [vLLM](https://github.com/vllm-project/vllm) for LLM inference and serving. You need to install `vLLM`:
+
+```bash
+pip install vllm
+```
+
+Currently vLLM does not support load LoRA files (`--lora_model`), only use CPU (`--only_cpu`) for inference and load the model in the 8bit mode (`--load_in_8bit`). The launch command:
+
+```bash
+python scripts/inference/inference_hf.py \
+    --base_model path_to_merged_llama2_or_alpaca2_hf_dir \
+    --with_prompt \
+    --interactive \
+    --use_vllm
+```
+
 Parameter description:
 
 - `--base_model {base_model}`: Directory containing the LLaMA-2 model weights and configuration files in HF format.
@@ -32,11 +48,12 @@ Parameter description:
 - `--interactive`: Launch interactively for multiple **single-round question-answer** sessions (this is not the contextual dialogue in llama.cpp).
 - `--data_file {file_name}`: In non-interactive mode, read the content of `file_name` line by line for prediction.
 - `--predictions_file {file_name}`: In non-interactive mode, write the predicted results in JSON format to `file_name`.
-- `--use_cpu`: Only use CPU for inference.
+- `--only_cpu`: Only use CPU for inference.
 - `--gpus {gpu_ids}`: the GPU id(s) to use, default 0. You can specify multiple GPUs, for instance `0,1,2`.
 * `--alpha {alpha}`：The coefficient in NTK scaling method, which can effectively increase the max context size. Default value is 1. If you do not konw how to set the parameter, just leave it default, or set it to `"auto"`.
 * `--load_in_8bit`：Load the model in the 8bit mode.
 * `--system_prompt {system_prompt}`: Set system prompt. The default value is the string in [alpaca-2.txt](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/blob/main/prompts/alpaca-2.txt).
+* `--use_vllm`：use vLLM as LLM backend for inference and serving.
 
 ### Web Graphical Interface
 
@@ -61,6 +78,18 @@ If you have already merged the LoRA weights with `merge_llama2_with_chinese_lora
 python scripts/inference/gradio_demo.py --base_model path_to_merged_alpaca2_hf_dir 
 ```
 
+This method also supports use [vLLM](https://github.com/vllm-project/vllm) for LLM inference and serving. You need to install `vLLM`:
+
+```bash
+pip install vllm
+```
+
+Currently vLLM does not support load LoRA files (`--lora_model`), only use CPU (`--only_cpu`) for inference and load the model in the 8bit mode (`--load_in_8bit`). The launch command:
+
+```bash
+python scripts/inference/gradio_demo.py --base_model path_to_merged_alpaca2_hf_dir --use_vllm
+```
+
 Parameter description:
 
 * `--base_model {base_model}`: Directory containing the LLaMA-2 model weights and configuration files in HF format.
@@ -72,6 +101,7 @@ Parameter description:
 * `--load_in_8bit`：Load the model in the 8bit mode.
 * `--max_memory`: The max number of history tokens to keep in the multi-turn dialogue. Default value is 1024.
 * `--system_prompt {system_prompt}`: Set system prompt. The default value is the string in [alpaca-2.txt](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/blob/main/prompts/alpaca-2.txt).
+* `--use_vllm`：use vLLM as LLM backend for inference and serving.
 
 ### Note
 
