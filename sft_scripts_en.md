@@ -1,8 +1,8 @@
-## Fine-Tuning Instruction Script
+## Instruction Fine-Tuning Script
 
 ### ⚠️Important Note⚠️
 
-- **This code is only applicable to a specific PEFT version. Please install [Peft with commit id 13e53fc](https://github.com/huggingface/peft/tree/13e53fc) from the source code before running the script.**
+- **This code is only applicable to a specific PEFT version. Please install [PEFT with commit id 13e53fc](https://github.com/huggingface/peft/tree/13e53fc) from the source code before running the script.**
 - **If you use other versions of PEFT or modify part of the training parameter settings (like not using deepspeed), we cannot guarantee that the model can be trained normally.**
 
 - Before running, ensure to pull the latest version of the repository: `git pull`
