@@ -23,9 +23,14 @@
   - [llama.cpp](./llamacpp_en)
   - [🤗transformers](./inference_with_transformers_en)
   - [OpenAI API Calls](./api_calls_en)
+  - [OpenAI API Calls (vLLM backend)](./api_calls_vllm_en)
 - **System Performance**
   - [C-Eval Evaluation Script](./ceval_en) 
 - **Training Scripts**
-  - [Pre-training](./pt_scripts_en)
-  - [Instruction fine-tuning](./sft_scripts_en)
+  - [Pre-training Scripts](./pt_scripts_en)
+  - [Instruction Fine-tuning Scripts](./sft_scripts_en)
 - [**FAQ**](./faq_en)
+
+
+
+*Note: Some of the English docs are automatically translated from Chinese docs using GPT-4.*
