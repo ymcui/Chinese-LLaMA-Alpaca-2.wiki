@@ -30,7 +30,3 @@
   - [Pre-training Scripts](./pt_scripts_en)
   - [Instruction Fine-tuning Scripts](./sft_scripts_en)
 - [**FAQ**](./faq_en)
-
-
-
-*Note: Some of the English docs are automatically translated from Chinese docs using GPT-4.*
