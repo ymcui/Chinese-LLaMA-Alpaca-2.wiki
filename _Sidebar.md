@@ -6,6 +6,7 @@
   - [llama.cpp](./llamacpp_zh)
   - [🤗transformers](./inference_with_transformers_zh)
   - [仿OpenAI API调用](./api_calls_zh)
+  - [仿OpenAI API调用 (vLLM部署后端)](./api_calls_vllm_zh)
 - **效果与评测**
   - [C-Eval评测脚本](./ceval_zh)
 - **训练脚本**
