@@ -82,6 +82,7 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_sft_with_peft.py \
 * `--tokenizer_name_or_path`: Chinese-LLaMA-2 tokenizer所在的目录。⚠️ **本项目中LLaMA-2模型与Alpaca-2模型使用相同的tokenizer，不再进行区分。**
 * `--dataset_dir`: 指令精调数据的目录，包含一个或多个以`json`结尾的Stanford Alpaca格式的指令精调数据文件
 * `--validation_file`: 用作验证集的**单个指令精调文件**，以`json`结尾，同样遵循Stanford Alpaca格式
+* `--flash_attn`: 启用FlashAttention-2加速训练
 
 Stanford Alpaca格式如下：
 ```
