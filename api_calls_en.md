@@ -18,7 +18,7 @@ $ python scripts/openai_server_demo/openai_api_server.py --base_model /path/to/b
 
 Parameter Explanation:
 
-- `--base_model {base_model}`: The directory holding the full (merged) Chinese Alpaca-2 model, or it can be the original Llama-2 model converted to HF format (in which case you need to provide `--lora_model`). You can use the name of the model from the 🤗Model Hub.
+- `--base_model {base_model}`: The directory holding the full(merged) Chinese Alpaca-2 model, or it can be the original Llama-2 model converted to HF format (in which case you need to provide `--lora_model`). You can use the name of the model from the 🤗Model Hub.
 
 - `--lora_model {lora_model}`: The directory containing the decompressed Chinese Alpaca-2 LoRA files, or you can use the name of the model from the 🤗Model Hub. If this argument is provided, make sure the value of `--base_model` is the original Llama-2 model.
 
