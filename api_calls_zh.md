@@ -28,7 +28,7 @@ $ python scripts/openai_server_demo/openai_api_server.py --base_model /path/to/b
 
 - `--gpus {gpu_ids}`：指定使用的GPU设备编号，默认为0。如使用多张GPU，以逗号分隔，如0,1,2
 
-- `--load_in_8bit`：使用8bit模型进行推理，可节省显存，但可能影响模型效果
+- `--load_in_8bit`或`--load_in_4bit`：使用8bit或4bit模型进行推理，可节省显存，但可能影响模型效果
 
 - `--alpha {alpha}`：使用NTK方法拓展上下文长度的系数，可以提升可处理的输入长度。默认为1。如果不知道怎么设置，可以保持默认值，或设为`"auto"`
 
