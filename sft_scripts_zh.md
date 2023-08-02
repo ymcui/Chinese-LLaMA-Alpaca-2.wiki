@@ -111,7 +111,7 @@ Stanford Alpaca格式如下：
 * 如果机器的显存比较紧张，可以删去脚本中的`--modules_to_save ${modules_to_save} \`, 即不训练embed_tokens和lm_head（这两部分参数量较大），只训练LoRA参数。
   * 如果是在已有LoRA基础上继续微调，需要修改`peft_path`下的`adapter_config.json`文件，改为`"modules_to_save": null`
   * 如果执行修改后程序报错，请删除`--gradient_checkpointing \`再尝试
-* 减小`max_seq_length`也可降低训练时显存占用，如可将`block_size`设置为512。
+* 减小`max_seq_length`也可降低训练时显存占用，如可将`max_seq_length`设置为512。
 
 ### 使用多机多卡
 
