@@ -39,7 +39,7 @@ python eval.py \
 
 #### 参数说明
 
-* `model_path`：待评测模型所在目录（完整的Chinese-LLaMA-2或Chinese-Alpaca-2模型，非LoRA）
+* `model_path`：待评测模型所在目录（**完整**的Chinese-LLaMA-2或Chinese-Alpaca-2模型，非LoRA）
 
 * `cot`：是否使用chain-of-thought
 
