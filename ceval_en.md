@@ -36,7 +36,7 @@ python eval.py \
 
 #### Arguments
 
-* `model_path`: Path to the model to be evaluated (the model merged with LoRA in HF format)
+* `model_path`: Path to the model to be evaluated (the **full** Chinese-LLaMA-2 model or Chinese-Alpaca-2 model, not LoRA)
 
 * `cot`: Whether to use chain-of-thought
 
