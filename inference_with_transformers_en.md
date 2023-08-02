@@ -51,7 +51,7 @@ Parameter description:
 - `--only_cpu`: Only use CPU for inference.
 - `--gpus {gpu_ids}`: the GPU id(s) to use, default 0. You can specify multiple GPUs, for instance `0,1,2`.
 * `--alpha {alpha}`：The coefficient in NTK scaling method, which can effectively increase the max context size. Default value is 1. If you do not konw how to set the parameter, just leave it default, or set it to `"auto"`.
-* `--load_in_kbit`：Load the model in the 8bit/4bit mode.
+* `--load_in_8bit` or `--load_in_4bit`：Load the model in the 8bit or 4bit mode.
 * `--system_prompt {system_prompt}`: Set system prompt. The default value is the string in [alpaca-2.txt](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/blob/main/prompts/alpaca-2.txt).
 * `--use_vllm`：use vLLM as LLM backend for inference and serving.
 
@@ -98,7 +98,8 @@ Parameter description:
 * `--use_cpu`: Only use CPU for inference.
 * `--gpus {gpu_ids}`: the GPU id(s) to use, default 0. You can specify multiple GPUs, for instance `0,1,2`.
 * `--alpha {alpha}`：The coefficient in NTK scaling method, which can effectively increase the max context size. Default value is 1. If you do not konw how to set the parameter, just leave it default, or set it to `"auto"`.
-* `--load_in_kbit`：Load the model in the 8bit/4bit mode.
+* `--load_in_8bit`：Load the model in the 8bit mode.
+* `--load_in_4bit`：Load the model in the 4bit mode.
 * `--max_memory`: The max number of history tokens to keep in the multi-turn dialogue. Default value is 1024.
 * `--system_prompt {system_prompt}`: Set system prompt. The default value is the string in [alpaca-2.txt](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/blob/main/prompts/alpaca-2.txt).
 * `--use_vllm`：use vLLM as LLM backend for inference and serving.

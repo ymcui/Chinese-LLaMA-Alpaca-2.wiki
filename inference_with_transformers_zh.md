@@ -28,7 +28,7 @@ python scripts/inference/inference_hf.py \
 pip install vllm
 ```
 
-目前vLLM不支持加载LoRA模型（`--lora_model`）、仅CPU部署(`--only_cpu`)和使用8bit、4bit量化推理(`--load_in_kbit`)。启动方式：
+目前vLLM不支持加载LoRA模型（`--lora_model`）、仅CPU部署(`--only_cpu`)和使用8bit、4bit量化推理(`--load_in_8bit`或`--load_in_4bit`)。启动方式：
 
 ```bash
 python scripts/inference/inference_hf.py \
@@ -51,7 +51,7 @@ python scripts/inference/inference_hf.py \
 * `--only_cpu`：仅使用CPU进行推理
 * `--gpus {gpu_ids}`：指定使用的GPU设备编号，默认为0。如使用多张GPU，以逗号分隔，如`0,1,2`
 * `--alpha {alpha}`：使用NTK方法拓展上下文长度的系数，可以提升可处理的输入长度。默认为1。如果不知道怎么设置，可以保持默认值，或设为`"auto"`
-* `--load_in_kbit`：使用8bit或4bit方式加载模型，降低显存占用
+* `--load_in_8bit`或`--load_in_4bit`：使用8bit或4bit方式加载模型，降低显存占用
 * `--system_prompt {system_prompt}`：指定system prompt，默认为[alpaca-2.txt](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/blob/main/prompts/alpaca-2.txt)中的内容。
 * `--use_vllm`：使用vLLM作为LLM后端进行推理
 
@@ -85,7 +85,7 @@ python scripts/inference/gradio_demo.py --base_model path_to_merged_alpaca2_hf_d
 pip install vllm
 ```
 
-目前vLLM不支持加载LoRA模型（`--lora_model`）、仅CPU部署(`--only_cpu`)和使用8bit、4bit量化推理(`--load_in_kbit`)。启动方式：
+目前vLLM不支持加载LoRA模型（`--lora_model`）、仅CPU部署(`--only_cpu`)和使用8bit、4bit量化推理(`--load_in_8bit`或`--load_in_4bit`)。启动方式：
 
 ```bash
 python scripts/inference/gradio_demo.py --base_model path_to_merged_alpaca2_hf_dir --use_vllm
@@ -99,7 +99,7 @@ python scripts/inference/gradio_demo.py --base_model path_to_merged_alpaca2_hf_d
 * `--only_cpu`: 仅使用CPU进行推理
 * `--gpus {gpu_ids}`: 指定使用的GPU设备编号，默认为0。如使用多张GPU，以逗号分隔，如`0,1,2`
 * `--alpha {alpha}`：使用NTK方法拓展上下文长度的系数，可以提升有效上下文长度。默认为1。如果不知道怎么设置，可以保持默认值，或设为`"auto"`。关于取值对性能的影响可参考[#23](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/discussions/23)
-* `--load_in_kbit`：使用8bit或4bit方式加载模型
+* `--load_in_8bit`或`--load_in_4bit`：使用8bit或4bit方式加载模型
 * `--max_memory`：多轮对话历史中存储的最大序列长度（以token计），默认1024
 * `--system_prompt {system_prompt}`：指定system prompt，默认为[alpaca-2.txt](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/blob/main/prompts/alpaca-2.txt)中的内容。
 * `--use_vllm`：使用vLLM作为LLM后端进行推理

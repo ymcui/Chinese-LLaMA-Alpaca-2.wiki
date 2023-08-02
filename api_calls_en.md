@@ -28,7 +28,7 @@ Parameter Explanation:
 
 - `--gpus {gpu_ids}`: Specify the GPU device numbers to use, the default is 0. If you are using multiple GPUs, separate them with commas, like 0,1,2.
 
-- `--load_in_kbit`: Use the kbit model for inference, which can save video memory, but may affect the model effect.
+- `--load_in_8bit` or `--load_in_4bit`: Use the 8bit or 4bit model for inference, which can save video memory, but may affect the model effect.
 
 - `--alpha {alpha}`: The coefficient for extending the context length using the NTK method, which can increase the manageable input length. The default is 1. If you are unsure about how to set this, you can keep the default value, or set it to `"auto"`.
 
