@@ -13,16 +13,16 @@ $ pip install fastapi uvicorn shortuuid
 
 Start the script:
 ``` bash
-$ python scripts/openai_server_demo/openai_api_server.py --base_model /path/to/base_model --lora_model /path/to/lora_model --gpus 0,1
+$ python scripts/openai_server_demo/openai_api_server.py --base_model /path/to/base_model --gpus 0,1
 ```
 
 Parameter Explanation:
 
-- `--base_model {base_model}`: The directory holding the HF-formatted LLaMA-2 model weights and configuration files. This can be the merged Chinese Alpaca-2 model (in this case, you do not need to provide `--lora_model`), or it can be the original LLaMA-2 model converted to HF format (in which case you need to provide `--lora_model`).
+- `--base_model {base_model}`: The directory holding the full (merged) Chinese Alpaca-2 model, or it can be the original LLaMA-2 model converted to HF format (in which case you need to provide `--lora_model`). You can use the name of the model from the 🤗Model Hub.
 
-- `--lora_model {lora_model}`: The directory containing the decompressed Chinese Alpaca-2 LoRA files, or you can use the name of the model from the 🤗Model Hub. If this parameter is not provided, only the model specified by --base_model will be loaded.
+- `--lora_model {lora_model}`: The directory containing the decompressed Chinese Alpaca-2 LoRA files, or you can use the name of the model from the 🤗Model Hub. If this argument is provided, make sure the value of `--base_model` is the original LLaMA-2 model.
 
-- `--tokenizer_path {tokenizer_path}`: The directory where the corresponding tokenizer is stored. If this parameter is not provided, its default value is the same as `--lora_model`; if `--lora_model` is also not provided, its default value is the same as --base_model.
+- `--tokenizer_path {tokenizer_path}`: The directory where the corresponding tokenizer is stored. If this parameter is not provided, its default value is the same as `--lora_model`; if `--lora_model` is also not provided, its default value is the same as `--base_model`.
 
 - `--only_cpu`: Use only the CPU for inference.
 
