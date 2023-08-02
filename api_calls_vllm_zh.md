@@ -4,7 +4,7 @@
 
 这是一个使用fastapi实现的简易的仿OPENAI API风格的服务器DEMO，您可以使用这个API DEMO来快速搭建基于中文大模型的个人网站以及其他有趣的WEB DEMO。
 
-本实现基于[vLLM](https://github.com/vllm-project/vllm)部署LLM后端服务，暂不支持加载LoRA模型、仅CPU部署和使用8bit推理。
+本实现基于[vLLM](https://github.com/vllm-project/vllm)部署LLM后端服务，暂不支持加载LoRA模型、仅CPU部署和使用8bit、4bit量化推理。
 
 ### 部署方式
 
