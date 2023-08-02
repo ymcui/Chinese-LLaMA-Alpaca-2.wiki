@@ -18,9 +18,9 @@ $ python scripts/openai_server_demo/openai_api_server.py --base_model /path/to/b
 
 参数说明：
 
-- `--base_model {base_model}`：完整的（合并LoRA后的）中文Alpaca-2模型，或是HF格式的原版LLaMA-2模型（此时需要提供`--lora_model`）。可使用🤗Model Hub模型调用名称
+- `--base_model {base_model}`：完整的（合并LoRA后的）中文Alpaca-2模型，或是HF格式的原版Llama-2模型（此时需要提供`--lora_model`）。可使用🤗Model Hub模型调用名称
 
-- `--lora_model {lora_model}`：中文Alpaca-2 LoRA所在目录，也可使用🤗Model Hub模型调用名称。提供此参数时，请确保`--base_model`是原版LLaMA-2模型
+- `--lora_model {lora_model}`：中文Alpaca-2 LoRA所在目录，也可使用🤗Model Hub模型调用名称。提供此参数时，请确保`--base_model`是原版Llama-2模型
 
 - `--tokenizer_path {tokenizer_path}`：存放对应tokenizer的目录。若不提供此参数，则其默认值与`--lora_model`相同；若也未提供`--lora_model`参数，则其默认值与`--base_model`相同
 
