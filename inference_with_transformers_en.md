@@ -6,15 +6,9 @@ Taking the loading of the Chinese-LLaMA-2-7B/Chinese-Alpaca-2-7B model as an exa
 
 ### Command-line Interface
 
-```bash
-python scripts/inference/inference_hf.py \
-    --base_model path_to_original_llama_2_hf_dir \
-    --lora_model path_to_chinese_llama2_or_alpaca2_lora \
-    --with_prompt \
-    --interactive
-```
+#### Using Full Model
 
-If you have already merged the models with `merge_llama2_with_chinese_lora_low_mem.py`, you don't need to specify `--lora_model`:
+If you are using full model, or have already merged the LoRA models with original Llama-2-hf using `merge_llama2_with_chinese_lora_low_mem.py`, you can directly perform inference (DO NOT specify `--lora_model`).
 
 ```bash
 python scripts/inference/inference_hf.py \
@@ -23,13 +17,27 @@ python scripts/inference/inference_hf.py \
     --interactive
 ```
 
+#### Using LoRA Model
+
+If you wish to use LoRA along with **original Llama-2-hf**, you can use the following command.
+
+```bash
+python scripts/inference/inference_hf.py \
+    --base_model path_to_original_llama_2_hf_dir \
+    --lora_model path_to_chinese_llama2_or_alpaca2_lora \
+    --with_prompt \
+    --interactive
+```
+
+#### Accelerate Inference with vLLM
+
 This method also supports use [vLLM](https://github.com/vllm-project/vllm) for LLM inference and serving. You need to install `vLLM`:
 
 ```bash
 pip install vllm
 ```
 
-Currently vLLM does not support load LoRA files (`--lora_model`), only use CPU (`--only_cpu`) for inference and load the model in the 8bit mode (`--load_in_8bit`). The launch command:
+Currently vLLM does not support load LoRA files (`--lora_model`), and can only be used in 8bit mode (`--load_in_8bit`), or pure CPU inference (`--only_cpu`).
 
 ```bash
 python scripts/inference/inference_hf.py \
@@ -39,7 +47,7 @@ python scripts/inference/inference_hf.py \
     --use_vllm
 ```
 
-Parameter description:
+#### Parameter Description
 
 - `--base_model {base_model}`: Directory containing the LLaMA-2 model weights and configuration files in HF format.
 - `--lora_model {lora_model}`: Directory of the Chinese LLaMA-2/Alpaca-2 LoRA files after decompression, or the 🤗Model Hub model name. If this parameter is not provided, only the model specified by `--base_model` will be loaded.
@@ -64,33 +72,39 @@ pip install gradio
 pip install mdtex2html
 ```
 
-The launch command:
+#### Using Full Model
 
+If you are using full model, or have already merged the LoRA models with original Llama-2-hf using `merge_llama2_with_chinese_lora_low_mem.py`, you can directly perform inference (DO NOT specify `--lora_model`).
+
+```bash
+python scripts/inference/gradio_demo.py --base_model path_to_merged_alpaca2_hf_dir 
 ```
+
+#### Using LoRA Model
+
+If you wish to use LoRA along with **original Llama-2-hf**, you can use the following command.
+
+```bash
 python scripts/inference/gradio_demo.py \
 	--base_model path_to_original_llama_2_hf_dir \
 	--lora_model path_to_chinese_alpaca2_lora
 ```
 
-If you have already merged the LoRA weights with `merge_llama2_with_chinese_lora_low_mem.py`, you don't need to specify `--lora_model`:
+#### Accelerate Inference with vLLM
 
-```
-python scripts/inference/gradio_demo.py --base_model path_to_merged_alpaca2_hf_dir 
-```
-
-This method also supports use [vLLM](https://github.com/vllm-project/vllm) for LLM inference and serving. You need to install `vLLM`:
+This method also supports use [vLLM](https://github.com/vllm-project/vllm) for LLM inference and serving. You need to install `vLLM` (about 8-10 mins).
 
 ```bash
 pip install vllm
 ```
 
-Currently vLLM does not support load LoRA files (`--lora_model`), only use CPU (`--only_cpu`) for inference and load the model in the 8bit mode (`--load_in_8bit`). The launch command:
+Currently vLLM does not support load LoRA files (`--lora_model`), and can only be used in 8bit mode (`--load_in_8bit`), or pure CPU inference (`--only_cpu`).
 
 ```bash
 python scripts/inference/gradio_demo.py --base_model path_to_merged_alpaca2_hf_dir --use_vllm
 ```
 
-Parameter description:
+#### Parameter Description
 
 * `--base_model {base_model}`: Directory containing the LLaMA-2 model weights and configuration files in HF format.
 * `--lora_model {lora_model}`: Directory of the Chinese LLaMA-2/Alpaca-2 LoRA files after decompression, or the 🤗Model Hub model name. If this parameter is not provided, only the model specified by `--base_model` will be loaded.

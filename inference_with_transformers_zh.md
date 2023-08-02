@@ -5,15 +5,10 @@
 下面以加载Chinese-LLaMA-2-7B/Chinese-Alpaca-2-7B模型为例说明启动方式。
 
 ### 命令行交互形式
-```bash
-python scripts/inference/inference_hf.py \
-    --base_model path_to_original_llama_2_hf_dir \
-    --lora_model path_to_chinese_llama2_or_alpaca2_lora \
-    --with_prompt \
-    --interactive
-```
 
-如果之前已执行了`merge_llama2_with_chinese_lora_low_mem.py`脚本将lora权重合并，或者下载的是完整权重，那么无需再指定`--lora_model`，启动方式更简单：
+#### 使用完整版模型
+
+如果你下载的是完整版权重，或者之前已执行了`merge_llama2_with_chinese_lora_low_mem.py`脚本将LoRA权重与原版Llama-2合并，可直接加载完整版模型（请勿指定`--lora_model`）。
 
 ```bash
 python scripts/inference/inference_hf.py \
@@ -22,13 +17,27 @@ python scripts/inference/inference_hf.py \
     --interactive
 ```
 
+#### 使用LoRA模型
+
+如果你不想合并模型，也不想下载完整版模型，请通过加载**原版Llama-2-hf**和我们的LoRA模型进行推理。
+
+```bash
+python scripts/inference/inference_hf.py \
+    --base_model path_to_original_llama_2_hf_dir \
+    --lora_model path_to_chinese_llama2_or_alpaca2_lora \
+    --with_prompt \
+    --interactive
+```
+
+#### 使用vLLM进行推理加速
+
 可以使用vLLM作为LLM后端进行推理，需要额外安装vLLM库。
 
 ```bash
 pip install vllm
 ```
 
-目前vLLM不支持加载LoRA模型（`--lora_model`）、仅CPU部署(`--only_cpu`)和使用8bit推理(`--load_in_8bit`)。启动方式：
+目前vLLM不支持加载LoRA模型（`--lora_model`），仅支持使用8bit推理(`--load_in_8bit`)或者纯CPU部署(`--only_cpu`)。
 
 ```bash
 python scripts/inference/inference_hf.py \
@@ -38,8 +47,7 @@ python scripts/inference/inference_hf.py \
     --use_vllm
 ```
 
-
-参数说明：
+#### 参数说明
 
 * `--base_model {base_model} `：存放**HF格式**的LLaMA-2模型权重和配置文件的目录
 * `--lora_model {lora_model}` ：中文LLaMA-2/Alpaca-2 LoRA解压后文件所在目录，也可使用🤗Model Hub模型调用名称。若不提供此参数，则只加载`--base_model`指定的模型
@@ -65,33 +73,43 @@ pip install gradio
 pip install mdtex2html
 ```
 
-启动命令如下：
+#### 使用完整版模型
 
+如果你下载的是完整版权重，或者之前已执行了`merge_llama2_with_chinese_lora_low_mem.py`脚本将LoRA权重与原版Llama-2合并，可直接加载完整版模型（请勿指定`--lora_model`）。
+
+
+```bash
+python scripts/inference/gradio_demo.py --base_model path_to_merged_alpaca2_hf_dir 
 ```
+
+#### 使用LoRA加载模型
+
+
+如果你不想合并模型，也不想下载完整版模型，请通过加载**原版Llama-2-hf**和我们的LoRA模型进行推理。
+
+```bash
 python scripts/inference/gradio_demo.py \
 	--base_model path_to_original_llama_2_hf_dir \
 	--lora_model path_to_chinese_alpaca2_lora
 ```
 
-如果之前已执行了`merge_llama2_with_chinese_lora_low_mem.py`脚本将lora权重合并，那么无需再指定`--lora_model`：
+如果之前已执行了`merge_llama2_with_chinese_lora_low_mem.py`脚本将LoRA权重合并，那么无需再指定`--lora_model`：
 
-```
-python scripts/inference/gradio_demo.py --base_model path_to_merged_alpaca2_hf_dir 
-```
+#### 使用vLLM加速推理
 
-可以使用vLLM作为LLM后端进行推理，需要额外安装vLLM库。
+可以使用vLLM作为LLM后端进行推理，需要额外安装vLLM库（安装过程8-10分钟）。
 
 ```bash
 pip install vllm
 ```
 
-目前vLLM不支持加载LoRA模型（`--lora_model`）、仅CPU部署(`--only_cpu`)和使用8bit推理(`--load_in_8bit`)。启动方式：
+目前vLLM不支持加载LoRA模型（`--lora_model`），仅支持使用8bit推理(`--load_in_8bit`)或者纯CPU部署(`--only_cpu`)。
 
 ```bash
 python scripts/inference/gradio_demo.py --base_model path_to_merged_alpaca2_hf_dir --use_vllm
 ```
 
-参数说明：
+#### 参数说明
 
 * `--base_model {base_model} `：存放**HF格式**的LLaMA-2模型权重和配置文件的目录
 * `--lora_model {lora_model}` ：中文Alpaca-2 LoRA解压后文件所在目录，也可使用🤗Model Hub模型调用名称。若不提供此参数，则只加载`--base_model`指定的模型
