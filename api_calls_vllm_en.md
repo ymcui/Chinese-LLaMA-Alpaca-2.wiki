@@ -22,11 +22,11 @@ python scripts/openai_server_demo/openai_api_server_vllm.py --model /path/to/bas
 
 Parameter explanation
 
-- `--model {base_model}`: Directory that holds the LLaMA-2 model weights and configuration files in HF format. It can be the combined Chinese Alpaca-2 model.
+- `--model {base_model}`: Directory that holds the full(merged) weights and configuration files of Chinese Alpaca-2 model.
 
 - `--tokenizer {tokenizer_path}`: Directory that holds the corresponding tokenizer. If this parameter is not provided, its default value is the same as `--base_model`.
 
-- `--tokenizer-mode {tokenizer-mode}`: The mode of the tokenizer. When using models based on LLaMA/LLaMa-2, this is set to `slow`.
+- `--tokenizer-mode {tokenizer-mode}`: The mode of the tokenizer. When using models based on LLaMA/Llama-2, this is set to `slow`.
 
 - `--tensor_parallel_size {tensor_parallel_size}`: The number of GPUs used. The default is 1.
 
