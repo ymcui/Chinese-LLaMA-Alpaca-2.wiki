@@ -15,16 +15,16 @@ pip install fastapi uvicorn shortuuid vllm
 
 启动脚本
 ``` shell
-python scripts/openai_server_demo/openai_api_server_vllm.py --model /path/to/base_model --tokenizer-mode slow --served-model-name chinese-llama-alpaca
+python scripts/openai_server_demo/openai_api_server_vllm.py --model /path/to/base_model --tokenizer-mode slow --served-model-name chinese-llama-alpaca-2
 ```
 
 参数说明
 
-- `--model {base_model}`: 存放HF格式的LLaMA-2模型权重和配置文件的目录，可以是合并后的中文Alpaca-2模型
+- `--model {base_model}`: 存放完整的（合并后的）中文Alpaca-2模型权重和配置文件的目录
 
 - `--tokenizer {tokenizer_path}`: 存放对应tokenizer的目录。若不提供此参数，则其默认值与`--base_model`相同
 
-- `--tokenizer-mode {tokenizer-mode}`: tokenizer的模式。使用基于LLaMA/LLaMa-2的模型时，固定为`slow`
+- `--tokenizer-mode {tokenizer-mode}`: tokenizer的模式。使用基于LLaMA/LLama-2的模型时，固定为`slow`
 
 - `--tensor_parallel_size {tensor_parallel_size}`: 使用的GPU数量。默认为1
 
