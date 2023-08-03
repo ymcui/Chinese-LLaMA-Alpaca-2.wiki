@@ -121,7 +121,10 @@ INSTRUCTION=$1
 ALL_PROMPT="[INST] <<SYS>>\n$SYSTEM_PROMPT\n<</SYS>>\n\n$INSTRUCTION [/INST]"
 CURL_DATA="{\"prompt\": \"$ALL_PROMPT\",\"n_predict\": 128}"
 
-curl --request POST --url http://localhost:8080/completion --header "Content-Type: application/json" --data "$CURL_DATA"
+curl --request POST \
+    --url http://localhost:8080/completion \
+    --header "Content-Type: application/json" \
+    --data "$CURL_DATA"
 ```
 
 For example, we provide an example command.
