@@ -115,7 +115,6 @@ python scripts/inference/gradio_demo.py --base_model path_to_merged_alpaca2_hf_d
 * `--load_in_8bit`：Load the model in the 8bit mode.
 * `--load_in_4bit`：Load the model in the 4bit mode.
 * `--max_memory`: The max number of history tokens to keep in the multi-turn dialogue. Default value is 1024.
-* `--system_prompt {system_prompt}`: Set system prompt. The default value is the string in [alpaca-2.txt](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/blob/main/prompts/alpaca-2.txt).
 * `--use_vllm`：use vLLM as LLM backend for inference and serving.
 
 ### Note
