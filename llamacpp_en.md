@@ -100,3 +100,91 @@ Key findings:
 | CPU Speed |    117 |    39 |    44 |    43 |    48 |    51 |    50 |    54 |    65 |
 | GPU Speed |     53 |    17 |    18 |    20 |     x |     x |    25 |    26 |     x |
 
+### Extended Application: Setting Up a Server
+
+llama.cpp also provides the functionality to set up a server, which can be used for API calls, setting up simple demos, and other purposes.
+
+To launch the server, run the following command. The binary file `./server` is in the root directory of llama.cpp, and the service listens on `127.0.0.1:8080` by default. Here, you specify the model path, the context window size, and rms norm eps (1e-5 for Llama-2 series). If you need to use GPU decoding, you can also specify the `-ngl` parameter.
+
+```bash
+$ ./server -m ./zh-models/7B/ggml-model-q4_0.bin -c 4096 -eps 1e-5 -ngl 1
+```
+
+After the service is launched, you can call it in various ways, such as using the `curl` command. Here is an example script (also located in `scripts/llamacpp/server_curl_example.sh`) that wraps the Alpaca-2 template and uses the `curl` command for API access.
+
+```bash
+# server_curl_example.sh
+
+SYSTEM_PROMPT='You are a helpful assistant. 你是一个乐于助人的助手。'
+# SYSTEM_PROMPT='You are a helpful assistant. 你是一个乐于助人的助手。请你提供专业、有逻辑、内容真实、有价值的详细回复。' # Try this one, if you prefer longer response.
+INSTRUCTION=$1
+ALL_PROMPT="[INST] <<SYS>>\n$SYSTEM_PROMPT\n<</SYS>>\n\n$INSTRUCTION [/INST]"
+CURL_DATA="{\"prompt\": \"$ALL_PROMPT\",\"n_predict\": 128}"
+
+curl --request POST \
+    --url http://localhost:8080/completion \
+    --header "Content-Type: application/json" \
+    --data "$CURL_DATA"
+```
+
+For example, we provide an example command.
+
+```bash
+$ bash server_curl_example.sh '请列举5条文明乘车的建议'
+```
+
+Wait for the response to be returned.
+
+```json
+{
+	"content": " 以下是五个文明乘车的建议：1）注意礼貌待人，不要大声喧哗或使用不雅用语；2）保持车厢整洁卫生，丢弃垃圾时要及时处理；3）不影响他人休息和正常工作时间，避免在车厢内做剧烈运动、吃零食等有异味的行为；4）遵守乘车纪律，尊重公共交通工具的规则和制度；5）若遇到突发状况或紧急情况，请保持冷静并配合相关部门的工作。这些建议旨在提高公民道德水平和社会文明程度，共同营造一个和谐、舒适的乘坐环境。",
+	"generation_settings": {
+		"frequency_penalty": 0.0,
+		"ignore_eos": false,
+		"logit_bias": [],
+		"mirostat": 0,
+		"mirostat_eta": 0.10000000149011612,
+		"mirostat_tau": 5.0,
+		"model": "zh-alpaca2-models/7b/ggml-model-q6_k.bin",
+		"n_ctx": 4096,
+		"n_keep": 0,
+		"n_predict": 128,
+		"n_probs": 0,
+		"penalize_nl": true,
+		"presence_penalty": 0.0,
+		"repeat_last_n": 64,
+		"repeat_penalty": 1.100000023841858,
+		"seed": 4294967295,
+		"stop": [],
+		"stream": false,
+		"temp": 0.800000011920929,
+		"tfs_z": 1.0,
+		"top_k": 40,
+		"top_p": 0.949999988079071,
+		"typical_p": 1.0
+	},
+	"model": "zh-alpaca2-models/7b/ggml-model-q6_k.bin",
+	"prompt": " [INST] <<SYS>>\nYou are a helpful assistant. 你是一个乐于助人的助手。\n<</SYS>>\n\n请列举5条文明乘车的建议 [/INST]",
+	"stop": true,
+	"stopped_eos": true,
+	"stopped_limit": false,
+	"stopped_word": false,
+	"stopping_word": "",
+	"timings": {
+		"predicted_ms": 3386.748,
+		"predicted_n": 120,
+		"predicted_per_second": 35.432219934875576,
+		"predicted_per_token_ms": 28.2229,
+		"prompt_ms": 0.0,
+		"prompt_n": 120,
+		"prompt_per_second": null,
+		"prompt_per_token_ms": 0.0
+	},
+	"tokens_cached": 162,
+	"tokens_evaluated": 43,
+	"tokens_predicted": 120,
+	"truncated": false
+}
+```
+
+For a more detailed usage tutorial, please visit: https://github.com/ggerganov/llama.cpp/tree/master/examples/server
