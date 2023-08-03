@@ -24,4 +24,6 @@ Run the following command to talk to chinese-alpaca-2.
 ```bash
 python server.py --model chinese-alpaca-2-7b --chat
 ```
+In the open web page, select `Chat setting-Instruction` -> `template successively`, and select `Llama-v2` in `Instruction template`. And replace "Answer the questions." prompt in the Context box with "You are a helpful assistant. You are a helpful assistant." Finally, return to the Text generation interface, enter your instruction in the input box, you can talk with chinese-alpaca-2.
+
 Please refer to [webui using docs](https://github.com/oobabooga/text-generation-webui/tree/main/docs) for more detailed official instructions. If you encounter installation or running problems, please go to the original repo to ask questions, the process has been run under [commit-id 32a2bbe](https://github.com/oobabooga/text-generation-webui/commit/32a2bbee4ae9e9bcf26c6b10d0386168a42d9f14)
