@@ -104,10 +104,10 @@ Key findings:
 
 llama.cpp also provides the functionality to set up a server, which can be used for API calls, setting up simple demos, and other purposes.
 
-To launch the server, run the following command. The binary file `./server` is in the root directory of llama.cpp, and the service listens on `127.0.0.1:8080` by default. Here, you specify the model path and the context window size. If you need to use GPU decoding, you can also specify the `-ngl` parameter.
+To launch the server, run the following command. The binary file `./server` is in the root directory of llama.cpp, and the service listens on `127.0.0.1:8080` by default. Here, you specify the model path, the context window size, and rms norm eps (1e-5 for Llama-2 series). If you need to use GPU decoding, you can also specify the `-ngl` parameter.
 
 ```bash
-$ ./server -m ./zh-models/7B/ggml-model-q4_0.bin -c 4096 -ngl 1
+$ ./server -m ./zh-models/7B/ggml-model-q4_0.bin -c 4096 -eps 1e-5 -ngl 1
 ```
 
 After the service is launched, you can call it in various ways, such as using the `curl` command. Here is an example script (also located in `scripts/llamacpp/server_curl_example.sh`) that wraps the Alpaca-2 template and uses the `curl` command for API access.
