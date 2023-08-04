@@ -82,7 +82,7 @@ python langchain_sum.py \
 运行示例:
 
 ```bash
-> python langchain_sum.py --model_path chinese-alpaca-plus-7b-merged-hf --file_path doc.txt
+> python langchain_sum.py --model_path chinese-alpaca-2-7b --file_path doc.txt
 # 中间输出信息省略
 > 李白(701年5月19日-762年11月30日)，字太白，号青莲居士，唐代著名诗人。他在少年时代就展现出了非凡的才华，但由于缺乏正规教育，他放弃了学业并开始漫游生涯，以写作诗歌为主要职业。尽管经历了许多困难和挫折，他始终坚持自己的理想，努力追求卓越。在盛唐时期，他活跃于文学界，成为了当时最杰出的浪漫主义诗人之一。他的诗歌充满着想象力和创造力，经常使用夸张和比喻来表达深刻的思想感情。他的作品至今仍是中国古典文学的重要组成部分。
 ```
