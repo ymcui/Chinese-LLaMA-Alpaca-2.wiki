@@ -8,7 +8,7 @@
   - [仿OpenAI API调用](./api_calls_zh)
   - [仿OpenAI API调用 (vLLM部署后端)](./api_calls_vllm_zh)
   - [text-generation-webui](./text-generation-webui_zh)
-  - [langchain](langchain_zh)
+  - [LangChain](./langchain_zh)
 - **效果与评测**
   - [C-Eval评测脚本](./ceval_zh)
 - **训练脚本**
@@ -27,7 +27,7 @@
   - [OpenAI API Calls](./api_calls_en)
   - [OpenAI API Calls (vLLM backend)](./api_calls_vllm_en)
   - [text-generation-webui](./text-generation-webui_en)
-  - [langchain](langchain_en)
+  - [LangChain](./langchain_en)
 - **System Performance**
   - [C-Eval Evaluation Script](./ceval_en) 
 - **Training Scripts**
