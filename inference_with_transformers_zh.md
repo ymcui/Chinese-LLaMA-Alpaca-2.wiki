@@ -62,6 +62,8 @@ python scripts/inference/inference_hf.py \
 * `--load_in_8bit`或`--load_in_4bit`：使用8bit或4bit方式加载模型，降低显存占用
 * `--system_prompt {system_prompt}`：指定system prompt，默认为[alpaca-2.txt](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/blob/main/prompts/alpaca-2.txt)中的内容。
 * `--use_vllm`：使用vLLM作为LLM后端进行推理
+* `--guidance_scale {guidance_scale}`: Classifier-Free Guidance (CFG) sampling强度。默认为1。当`guidance_scale>1`时，CFG sampling启用。与`--use_vllm`不可同时使用。
+* `--negative_prompt {negative_prompt}`: CFG sampling的反向提示语。默认为空，即不使用额外的反向提示语。
 
 
 ### Web图形界面交互形式
