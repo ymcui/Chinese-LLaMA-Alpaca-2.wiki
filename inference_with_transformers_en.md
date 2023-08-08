@@ -62,6 +62,8 @@ python scripts/inference/inference_hf.py \
 * `--load_in_8bit` or `--load_in_4bit`：Load the model in the 8bit or 4bit mode.
 * `--system_prompt {system_prompt}`: Set system prompt. The default value is the string in [alpaca-2.txt](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/blob/main/prompts/alpaca-2.txt).
 * `--use_vllm`：use vLLM as LLM backend for inference and serving.
+* `--guidance_scale {guidance_scale}`: The strength of Classifier-Free Guidance (CFG) sampling. Default is 1. CFG sampling is enabled if `guidance_scale>1`. CFG sampling is not compatible with `--use_vllm`.
+* `--negative_prompt {negative_prompt}`: Negative prompt for CFG sampling. Default is `None`.
 
 ### Web Graphical Interface
 
