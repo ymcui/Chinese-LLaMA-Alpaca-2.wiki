@@ -16,7 +16,7 @@ $ pip install llama-cpp-python
 
 #### Mac M系列芯片用户必读
 
-**请确保当前安装环境中的python是支持arm64架构的，否则执行速度会慢10x以上。**测试方法是在安装llama-cpp-python之后，执行下述python命令，其中模型路径请替换成你本地的llama.cpp支持的GGML模型文件。
+**请确保当前安装环境中的python是支持arm64架构的，否则执行速度会慢10x以上。** 测试方法是在安装llama-cpp-python之后，执行下述python命令，其中模型路径请替换成你本地的llama.cpp支持的GGML模型文件。
 
 ```python
 >>> from llama_cpp import Llama
