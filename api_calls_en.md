@@ -8,7 +8,7 @@ This is a simple server DEMO implemented with FastAPI that mimics the style of t
 
 Install dependencies:
 ``` bash
-$ pip install fastapi uvicorn shortuuid
+$ pip install fastapi uvicorn shortuuid sse_starlette
 ```
 
 Start the script:
@@ -128,7 +128,7 @@ curl http://localhost:19327/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "messages": [
-      {"role": "user","message": "Tell me some stories about Hangzhou"}
+      {"role": "user","content": "Tell me some stories about Hangzhou"}
     ],
     "repetition_penalty": 1.0
   }'
@@ -170,9 +170,9 @@ curl http://localhost:19327/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "messages": [
-      {"role": "user","message": "Tell me some stories about Hangzhou"},
-      {"role": "assistant","message": "Sure, do you have any particular preferences about Hangzhou?"},
-      {"role": "user","message": "I particularly like the West Lake, could you tell me about it?"}
+      {"role": "user","content": "Tell me some stories about Hangzhou"},
+      {"role": "assistant","content": "Sure, do you have any particular preferences about Hangzhou?"},
+      {"role": "user","content": "I particularly like the West Lake, could you tell me about it?"}
     ],
     "repetition_penalty": 1.0
   }'
@@ -236,6 +236,8 @@ Json return body:
 - `repetition_penalty`: Repetition penalty, for more details you can refer to this article: <https://arxiv.org/pdf/1909.05858.pdf>.
 
 - `do_sample`: Enable the random sampling strategy. Default is true.
+
+- `stream`: When set to true, data will be streamed back in the format used by OpenAI. By default, it's set to false.
 
 ### Text Embeddings
 

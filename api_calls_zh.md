@@ -6,9 +6,9 @@
 
 ### 部署方式
 
-安装依赖：
+安装依赖
 ``` bash
-$ pip install fastapi uvicorn shortuuid
+$ pip install fastapi uvicorn shortuuid sse_starlette
 ```
 
 启动脚本：
@@ -18,11 +18,11 @@ $ python scripts/openai_server_demo/openai_api_server.py --base_model /path/to/b
 
 参数说明：
 
-- `--base_model {base_model}`：存放完整的（合并LoRA后的）中文Alpaca-2模型权重和配置文件的目录，或是HF格式的原版Llama-2模型（此时需要提供`--lora_model`）目录。可使用🤗Model Hub模型调用名称
+- `--base_model {base_model}`：存放HF格式的LLaMA-2模型权重和配置文件的目录，可以是合并后的中文Alpaca-2模型（此时无需提供`--lora_model`），也可以是转后HF格式后的原版LLaMA-2模型（需要提供`--lora_model`）
 
-- `--lora_model {lora_model}`：中文Alpaca-2 LoRA所在目录，也可使用🤗Model Hub模型调用名称。提供此参数时，请确保`--base_model`是原版Llama-2模型
+- `--lora_model {lora_model}`：中文Alpaca-2 LoRA解压后文件所在目录，也可使用🤗Model Hub模型调用名称。若不提供此参数，则只加载--base_model指定的模型
 
-- `--tokenizer_path {tokenizer_path}`：存放对应tokenizer的目录。若不提供此参数，则其默认值与`--lora_model`相同；若也未提供`--lora_model`参数，则其默认值与`--base_model`相同
+- `--tokenizer_path {tokenizer_path}`：存放对应tokenizer的目录。若不提供此参数，则其默认值与`--lora_model`相同；若也未提供`--lora_model`参数，则其默认值与--base_model相同
 
 - `--only_cpu`：仅使用CPU进行推理
 
@@ -105,7 +105,7 @@ json返回体：
 
 #### completion接口高级参数说明
 
-有关Decoding策略，更加详细的细节可以参考 <https://towardsdatascience.com/the-three-decoding-methods-for-nlp-23ca59cb1e9d> 该文章详细讲述了三种LLaMA会用到的Decoding策略：Greedy Decoding、Random Sampling 和 Beam Search，Decoding策略是top_k、top_p、temperature、num_beam等高级参数的基础。
+> 有关Decoding策略，更加详细的细节可以参考 <https://towardsdatascience.com/the-three-decoding-methods-for-nlp-23ca59cb1e9d> 该文章详细讲述了三种LLaMA会用到的Decoding策略：Greedy Decoding、Random Sampling 和 Beam Search，Decoding策略是top_k、top_p、temperature、num_beam等高级参数的基础。
 
 - `prompt`: 生成文字接龙（completion）的提示。
 
@@ -136,7 +136,7 @@ curl http://localhost:19327/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "messages": [
-      {"role": "user","message": "给我讲一些有关杭州的故事吧"}
+      {"role": "user","content": "给我讲一些有关杭州的故事吧"}
     ],
     "repetition_penalty": 1.0
   }'
@@ -178,9 +178,9 @@ curl http://localhost:19327/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "messages": [
-      {"role": "user","message": "给我讲一些有关杭州的故事吧"},
-      {"role": "assistant","message": "好的，请问您对杭州有什么特别的偏好吗？"},
-      {"role": "user","message": "我比较喜欢和西湖，可以给我讲一下西湖吗"}
+      {"role": "user","content": "给我讲一些有关杭州的故事吧"},
+      {"role": "assistant","content": "好的，请问您对杭州有什么特别的偏好吗？"},
+      {"role": "user","content": "我比较喜欢和西湖，可以给我讲一下西湖吗"}
     ],
     "repetition_penalty": 1.0
   }'
@@ -244,6 +244,8 @@ json返回体：
 - `repetition_penalty`: 重复惩罚，具体细节可以参考这篇文章：<https://arxiv.org/pdf/1909.05858.pdf> 。
 
 - `do_sample`: 启用随机采样策略。默认为true。
+
+`stream`: OpenAI格式的流式返回。默认为false，设置为true时，会按照OpenAI的格式流式返回数据，可以作为任意基于ChatGPT的应用的后端。
 
 ### 文本嵌入向量（text embedding）
 
