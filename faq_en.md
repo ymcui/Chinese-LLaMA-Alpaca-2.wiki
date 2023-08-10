@@ -14,7 +14,7 @@ Answer: We welcome Pull Requests. This project mainly accepts PRs in areas such 
 
 ### Question 4: Why not perform full pre-training but use LoRA instead?
 
-Answer: Considering factors such as training cost and efficiency, we chose to use LoRA for training based on Llama-2. We believe that Llama-2 already has a certain understanding of Chinese, and incremental training through LoRA can quickly supplement Chinese understanding and generation capabilities. As for whether full pre-training on Llama-2 will be better than LoRA, there is currently no reference conclusion available. Therefore, the use of LoRA in this project is the result of weighing various factors, not just considering the performance of the model.
+Answer: Considering factors such as training cost and efficiency, we chose to use LoRA for training based on Llama-2 (embedding/lm_head are fully trained. See [training wiki](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/wiki/pt_scripts_zh)). We believe that Llama-2 already has a certain understanding of Chinese, and incremental training through LoRA can quickly supplement Chinese understanding and generation capabilities. As for whether full pre-training on Llama-2 will be better than LoRA, there is currently no reference conclusion available. Therefore, the use of LoRA in this project is the result of weighing various factors, not just considering the performance of the model.
 
 ### Question 5: Does Llama-2 series support tools that support the first-gen LLaMA?
 
