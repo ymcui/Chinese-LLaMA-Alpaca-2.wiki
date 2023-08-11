@@ -87,7 +87,7 @@ The table below provides related statistics for different quantization methods f
 
 Key findings:
 
-- The default quantization method is q4_0, which is the fastest but has the greatest loss
+- The default quantization method is q4_0, which is the fastest but has the greatest loss. Use q4_k instead.
 - The speed is highest when the number of threads `-t` is equal to the number of physical cores. Exceeding this slows down the speed (on M1 Max, changing from 8 to 10 makes it three times slower)
 - If your machine resources are sufficient and you do not have a stringent speed requirement, you can use q8_0 or Q6_K, which are very close to the performance of the F16 model
 
@@ -104,11 +104,10 @@ Key findings:
 
 |           |    F16 |  Q2_K |  Q3_K |  Q4_0 |  Q4_1 |  Q4_K |  Q5_0 |  Q5_1 |  Q5_K |   Q6_K |   Q8_0 |
 | --------- | -----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | -----: | -----: |
-| PPL       |        |       |       |       |       |       |       |       |       |        |        |
+| PPL       |  8.810 | 14.84 | 9.834 | 9.371 | 9.549 | 8.958 | 8.988 | 8.924 | 8.850 |  8.817 |  8.811 |
 | Size      | 24.69G | 5.26G | 6.02G | 7.01G | 7.77G | 7.48G | 8.52G | 9.28G | 8.76G | 10.13G | 13.05G |
 | CPU Speed |      - |    75 |    90 |    76 |    80 |    80 |    91 |    99 |    92 |    104 |    125 |
 | GPU Speed |      - |    31 |    37 |    30 |    32 |    36 |     x |     x |    47 |     51 |      x |
-
 
 ### Extended Application: Setting Up a Server
 
