@@ -23,7 +23,7 @@
 pip install langchain
 pip install sentence_transformers==2.2.2
 pip install pydantic==1.10.8
-pip install faiss-gpu==1.7.2
+pip install faiss-gpu==1.7.1
 ```
 
 #### 模型准备
