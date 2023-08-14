@@ -11,7 +11,8 @@
   - [LangChain](./langchain_zh)
   - [privateGPT](./privategpt_zh)
 - **效果与评测**
-  - [C-Eval评测脚本](./ceval_zh)
+  - [C-Eval推理脚本](./ceval_zh)
+  - [CMMLU推理脚本](./cmmlu_zh)
 - **训练脚本**
   - [预训练脚本](./pt_scripts_zh)
   - [指令精调脚本](./sft_scripts_zh)
@@ -31,7 +32,8 @@
   - [LangChain](./langchain_en)
   - [privateGPT](./privategpt_en)
 - **System Performance**
-  - [C-Eval Evaluation Script](./ceval_en) 
+  - [C-Eval Inference Script](./ceval_en) 
+  - [CMMLU Inference Script](./cmmlu_en) 
 - **Training Scripts**
   - [Pre-training Scripts](./pt_scripts_en)
   - [Instruction Fine-tuning Scripts](./sft_scripts_en)
