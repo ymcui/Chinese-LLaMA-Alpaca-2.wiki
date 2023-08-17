@@ -28,5 +28,5 @@ Answer: No. All of our models are based on Meta's Llama-2 (non-chat version). Sp
 Answer: You can troubleshoot the issue from the perspectives of dependent versions, data, and trainable parameters:
 
 - The required peft version is 0.3.0.dev0, which can be installed using `pip install git+https://github.com/huggingface/peft.git@13e53fc`.
-- Currently, in the script, `max_seq_length` or `block_size` is set to 1024. You can delete the existing data cache and modify the length to 512 for continued training.
+- For the sft script, if `max_seq_length` is set to 1024, or for the pt script, if `block_size` is set to 1024, you can delete the existing data cache and modify the length to 512 to continue training.
 - `per_device_train_batch_size` is set to 1; setting it higher will result in an OOM error.

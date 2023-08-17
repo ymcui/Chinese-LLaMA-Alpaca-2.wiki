@@ -26,10 +26,9 @@ chinese_tokenizer_path=path/to/chinese/llama-2/tokenizer/dir
 dataset_dir=path/to/pt/data/dir
 data_cache=temp_data_cache_dir
 per_device_train_batch_size=1
-per_device_eval_batch_size=1
 gradient_accumulation_steps=1
 output_dir=output_dir
-block_size=1024
+block_size=512
 
 deepspeed_config_file=ds_zero2_no_offload.json
 
@@ -40,9 +39,7 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_pt_with_peft.py \
     --tokenizer_name_or_path ${chinese_tokenizer_path} \
     --dataset_dir ${dataset_dir} \
     --data_cache_dir ${data_cache} \
-    --validation_split_percentage 0.001 \
     --per_device_train_batch_size ${per_device_train_batch_size} \
-    --per_device_eval_batch_size ${per_device_eval_batch_size} \
     --do_train \
     --seed $RANDOM \
     --fp16 \
@@ -95,7 +92,7 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_pt_with_peft.py \
 * 如果机器的显存比较紧张，可以删去脚本中的`--modules_to_save ${modules_to_save} \`, 即不训练embed_tokens和lm_head（这两部分参数量较大），只训练LoRA参数。
   * 仅可在基于中文LLaMA-2或Alpaca-2的基础上训练时进行此操作
   * 如果执行修改后程序报错，请删除`--gradient_checkpointing \`再尝试
-* 减小`block_size`也可降低训练时显存占用，如可将`block_size`设置为512。
+* 减小`block_size`也可降低训练时显存占用，如可将`block_size`设置为256。
 
 
 ### 使用多机多卡训练

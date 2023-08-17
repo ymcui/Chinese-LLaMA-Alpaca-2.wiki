@@ -29,5 +29,5 @@
 
 答：可从依赖版本、数据及可训练参数方面排查相关设置：
 - 要求的peft版本为0.3.0.dev0，可通过`pip install git+https://github.com/huggingface/peft.git@13e53fc`安装
-- 目前脚本中`max_seq_lengh`或`block_size`设置为1024，可以删除已创建的data_cache并修改长度为512继续训练。
+- sft脚本`max_seq_lengh`或pt脚本`block_size`如果为1024，可以删除已创建的data_cache并修改长度为512继续训练。
 - `per_device_train_batch_size`设置为1，如果更高则会OOM。 

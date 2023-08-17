@@ -30,7 +30,7 @@ gradient_accumulation_steps=1
 output_dir=output_dir
 peft_model=path/to/peft/model/dir
 validation_file=validation_file_name
-max_seq_length=1024
+max_seq_length=512
 
 deepspeed_config_file=ds_zero2_no_offload.json
 
@@ -112,7 +112,7 @@ The other listed training-related hyperparameters (especially the learning rate,
 * If your machine's memory is tight, you can delete `--modules_to_save ${modules_to_save} \` from the script, i.e., don't train embed_tokens and lm_head (these two parts have a larger parameter volume), only train the LoRA parameters.
   * If you are fine-tuning based on existing LoRA, you need to modify the `adapter_config.json` file under `peft_path`, change to `"modules_to_save": null`
   * If an error occurs after the modification, please delete `--gradient_checkpointing \` and try again
-* Reducing `max_seq_length` can also lower the memory usage during training, for example, you can set `block_size` to 512.
+* Reducing `max_seq_length` can also lower the memory usage during training, for example, you can set `block_size` to 256.
 
 ### Use Multiple Machines and Cards
 

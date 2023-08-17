@@ -26,11 +26,10 @@ chinese_tokenizer_path=path/to/chinese/llama-2/tokenizer/dir
 dataset_dir=path/to/pt/data/dir
 data_cache=temp_data_cache_dir
 per_device_train_batch_size=1
-per_device_eval_batch_size=1
 training_steps=100
 gradient_accumulation_steps=1
 output_dir=output_dir
-block_size=1024
+block_size=512
 
 deepspeed_config_file=ds_zero2_no_offload.json
 
@@ -41,9 +40,7 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_pt_with_peft.py \
     --tokenizer_name_or_path ${chinese_tokenizer_path} \
     --dataset_dir ${dataset_dir} \
     --data_cache_dir ${data_cache} \
-    --validation_split_percentage 0.001 \
     --per_device_train_batch_size ${per_device_train_batch_size} \
-    --per_device_eval_batch_size ${per_device_eval_batch_size} \
     --do_train \
     --seed $RANDOM \
     --fp16 \
@@ -95,7 +92,7 @@ The other listed training-related hyperparameters, especially the learning rate 
 * If your machine's memory is tight, you can remove `--modules_to_save ${modules_to_save} \` from the script, i.e., do not train embed_tokens and lm_head (these two parts have a large number of parameters), only train LoRA parameters.
   * This operation can only be performed when training based on Chinese LLaMA-2 or Alpaca-2
   * If an error occurs after the modification, please delete `--gradient_checkpointing \` and try again
-* Reducing `block_size` can also reduce memory usage during training, such as setting `block_size` to 512.
+* Reducing `block_size` can also reduce memory usage during training, such as setting `block_size` to 256.
 
 
 ### Multi-machine Multi-card Training
