@@ -24,3 +24,10 @@
 ### 问题6：Chinese-Alpaca-2是Llama-2-Chat训练得到的吗？
 
 答：不是。我们所有的模型起点均是Meta发布的Llama-2（非chat模型）基座模型。Chinese-LLaMA-2是在Llama-2的基础上，利用大规模中文数据进行增量预训练。Chinese-Alpaca-2则是进一步在Chinese-LLaMA-2的基础上，利用精选的指令数据进行精调（也可称为对齐），让模型具备聊天、问答等指令理解与执行能力。所有训练过程均使用了基于LoRA的高效训练方法。
+
+### 问题7：为什么24G显存微调chinese-alpaca-2-7b OOM？
+
+答：可从依赖版本、数据及可训练参数方面排查相关设置：
+- 要求的peft版本为0.3.0.dev0，可通过`pip install git+https://github.com/huggingface/peft.git@13e53fc`安装
+- 目前脚本中`max_seq_lengh`或`block_size`设置为1024，可以删除已创建的data_cache并修改长度为512继续训练。
+- `per_device_train_batch_size`设置为1，如果更高则会OOM。 

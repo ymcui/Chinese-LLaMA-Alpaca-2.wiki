@@ -23,3 +23,10 @@ Answer: The tools we adapted in the first-gen project will gradually migrate to 
 ### Question 6: Is Chinese-Alpaca-2 trained from Llama-2-Chat?
 
 Answer: No. All of our models are based on Meta's Llama-2 (non-chat version). Specifically, Chinese-LLaMA-2 is trained on Llama-2 with large-scale Chinese text. Chinese-Alpaca-2 is further trained on Chinese-LLaMA-2 with selected instruction data to make it capable of chatting and following instructions. All models are trained using LoRA, which is a type of efficient training method.
+
+### Question 7: Why does training with 24GB VRAM lead to an OOM error when fine-tuning chinese-alpaca-2-7b?
+Answer: You can troubleshoot the issue from the perspectives of dependent versions, data, and trainable parameters:
+
+- The required peft version is 0.3.0.dev0, which can be installed using `pip install git+https://github.com/huggingface/peft.git@13e53fc`.
+- Currently, in the script, `max_seq_length` or `block_size` is set to 1024. You can delete the existing data cache and modify the length to 512 for continued training.
+- `per_device_train_batch_size` is set to 1; setting it higher will result in an OOM error.
