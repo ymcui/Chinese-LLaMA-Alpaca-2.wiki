@@ -1,7 +1,5 @@
 ## 使用llama.cpp量化部署
 
-**⚠️ 由于第三方工具仍然在适配Llama-2，以下内容仅供参考，具体以官方文档为准。提前预警：llama.cpp将迎来重大更新，请勿删除HF版本模型，以便届时能更快迁移到新GGUF格式。**
-
 以[llama.cpp工具](https://github.com/ggerganov/llama.cpp)为例，介绍模型量化并在本地部署的详细步骤。Windows则可能需要cmake等编译工具的安装。**本地快速部署体验推荐使用经过指令精调的Alpaca-2模型，有条件的推荐使用6-bit或者8-bit模型，效果更佳。** 下面以中文Alpaca-2-7B模型为例介绍，运行前请确保：
 
 1. 系统应有`make`（MacOS/Linux自带）或`cmake`（Windows需自行安装）编译工具
@@ -30,11 +28,11 @@ $ make
 
 ###  Step 2: 生成量化版本模型
 
-目前llama.cpp已支持`.pth`文件以及huggingface格式`.bin`的转换。将完整模型权重转换为GGML的FP16格式，生成文件路径为`zh-models/7B/ggml-model-f16.bin`。进一步对FP16模型进行4-bit量化，生成量化模型文件路径为`zh-models/7B/ggml-model-q4_0.bin`。不同量化方法的性能对比见本Wiki最后部分。
+目前llama.cpp已支持`.pth`文件以及huggingface格式`.bin`的转换。将完整模型权重转换为GGML的FP16格式，生成文件路径为`zh-models/7B/ggml-model-f16.gguf`。进一步对FP16模型进行4-bit量化，生成量化模型文件路径为`zh-models/7B/ggml-model-q4_0.gguf`。不同量化方法的性能对比见本Wiki最后部分。
 
 ```bash
 $ python convert.py zh-models/7B/
-$ ./quantize ./zh-models/7B/ggml-model-f16.bin ./zh-models/7B/ggml-model-q4_0.bin q4_0
+$ ./quantize ./zh-models/7B/ggml-model-f16.gguf ./zh-models/7B/ggml-model-q4_0.gguf q4_0
 ```
 
 ### Step 3: 加载并启动模型
@@ -66,7 +64,7 @@ $FIRST_INSTRUCTION [/INST]"
 
 ```bash
 $ chmod +x chat.sh
-$ ./chat.sh zh-models/7B/ggml-model-q4_0.bin '请列举5条文明乘车的建议'
+$ ./chat.sh zh-models/7B/ggml-model-q4_0.gguf '请列举5条文明乘车的建议'
 ```
 在提示符 `>` 之后输入你的prompt，`cmd/ctrl+c`中断输出，多行信息以`\`作为行尾。如需查看帮助和参数说明，请执行`./main -h`命令。下面介绍一些常用的参数：
 
@@ -97,7 +95,7 @@ $ ./chat.sh zh-models/7B/ggml-model-q4_0.bin '请列举5条文明乘车的建议
 测试命令：
 
 ```bash
-$ ./perplexity -m zh-models/7B/ggml-model-q4_0.bin -f test.txt -c 4096 -eps 1e-5 -ngl 1
+$ ./perplexity -m zh-models/7B/ggml-model-q4_0.gguf -f test.txt -c 4096 -eps 1e-5 -ngl 1
 ```
 
 #### Chinese-LLaMA-2-7B
@@ -126,7 +124,7 @@ llama.cpp还提供架设server的功能，用于API调用、架设简易demo等�
 运行以下命令启动server，二进制文件`./server`在llama.cpp根目录，服务默认监听`127.0.0.1:8080`。这里指定模型路径、上下文窗口大小、eps（Llama-2需要设置为1e-5）。如果需要使用GPU解码，也可指定`-ngl`参数。
 
 ```bash
-$ ./server -m ./zh-models/7B/ggml-model-q4_0.bin -c 4096 -eps 1e-5 -ngl 1
+$ ./server -m ./zh-models/7B/ggml-model-q4_0.gguf -c 4096 -eps 1e-5 -ngl 1
 ```
 
 服务启动后，即可通过多种方式进行调用，例如利用`curl`命令。以下是一个示例脚本（同时存放在`scripts/llamacpp/server_curl_example.sh`），将Alpaca-2的模板进行包装并利用`curl`命令进行API访问。
@@ -164,7 +162,7 @@ $ bash server_curl_example.sh '请列举5条文明乘车的建议'
 		"mirostat": 0,
 		"mirostat_eta": 0.10000000149011612,
 		"mirostat_tau": 5.0,
-		"model": "zh-alpaca2-models/7b/ggml-model-q6_k.bin",
+		"model": "zh-alpaca2-models/7b/ggml-model-q6_k.gguf",
 		"n_ctx": 4096,
 		"n_keep": 0,
 		"n_predict": 128,
@@ -182,7 +180,7 @@ $ bash server_curl_example.sh '请列举5条文明乘车的建议'
 		"top_p": 0.949999988079071,
 		"typical_p": 1.0
 	},
-	"model": "zh-alpaca2-models/7b/ggml-model-q6_k.bin",
+	"model": "zh-alpaca2-models/7b/ggml-model-q6_k.gguf",
 	"prompt": " [INST] <<SYS>>\nYou are a helpful assistant. 你是一个乐于助人的助手。\n<</SYS>>\n\n请列举5条文明乘车的建议 [/INST]",
 	"stop": true,
 	"stopped_eos": true,

@@ -26,11 +26,11 @@ $ make
 
 ### Step 2: Generate a Quantized Version of the Model
 
-Convert the full model weights (either `.pth` format or huggingface `.bin` format) to GGML's FP16 format, generating a file at `zh-models/7B/ggml-model-f16.bin`. Further quantize the FP16 model to a 4-bit model, generating a quantized model file at `zh-models/7B/ggml-model-q4_0.bin`. The performance comparison of different quantization methods can be found at the end of this wiki.
+Convert the full model weights (either `.pth` format or huggingface `.bin` format) to GGML's FP16 format, generating a file at `zh-models/7B/ggml-model-f16.gguf`. Further quantize the FP16 model to a 4-bit model, generating a quantized model file at `zh-models/7B/ggml-model-q4_0.gguf`. The performance comparison of different quantization methods can be found at the end of this wiki.
 
 ```bash
 $ python convert.py zh-models/7B/
-$ ./quantize ./zh-models/7B/ggml-model-f16.bin ./zh-models/7B/ggml-model-q4_0.bin q4_0
+$ ./quantize ./zh-models/7B/ggml-model-f16.gguf ./zh-models/7B/ggml-model-q4_0.gguf q4_0
 ```
 
 ### Step 3: Load and Start the Model
@@ -62,7 +62,7 @@ Start chatting with the following command.
 
 ```bash
 $ chmod +x chat.sh
-$ ./chat.sh zh-models/7B/ggml-model-q4_0.bin '请列举5条文明乘车的建议'
+$ ./chat.sh zh-models/7B/ggml-model-q4_0.gguf '请列举5条文明乘车的建议'
 ```
 
 After the `>` prompt, enter your prompt. Use `cmd/ctrl+c` to interrupt output, and use `\` at the end of the line for multiline input. For help and parameter descriptions, execute the `./main -h` command. Here are some common parameters:
@@ -116,7 +116,7 @@ llama.cpp also provides the functionality to set up a server, which can be used 
 To launch the server, run the following command. The binary file `./server` is in the root directory of llama.cpp, and the service listens on `127.0.0.1:8080` by default. Here, you specify the model path, the context window size, and rms norm eps (1e-5 for Llama-2 series). If you need to use GPU decoding, you can also specify the `-ngl` parameter.
 
 ```bash
-$ ./server -m ./zh-models/7B/ggml-model-q4_0.bin -c 4096 -eps 1e-5 -ngl 1
+$ ./server -m ./zh-models/7B/ggml-model-q4_0.gguf -c 4096 -eps 1e-5 -ngl 1
 ```
 
 After the service is launched, you can call it in various ways, such as using the `curl` command. Here is an example script (also located in `scripts/llamacpp/server_curl_example.sh`) that wraps the Alpaca-2 template and uses the `curl` command for API access.
@@ -154,7 +154,7 @@ Wait for the response to be returned.
 		"mirostat": 0,
 		"mirostat_eta": 0.10000000149011612,
 		"mirostat_tau": 5.0,
-		"model": "zh-alpaca2-models/7b/ggml-model-q6_k.bin",
+		"model": "zh-alpaca2-models/7b/ggml-model-q6_k.gguf",
 		"n_ctx": 4096,
 		"n_keep": 0,
 		"n_predict": 128,
@@ -172,7 +172,7 @@ Wait for the response to be returned.
 		"top_p": 0.949999988079071,
 		"typical_p": 1.0
 	},
-	"model": "zh-alpaca2-models/7b/ggml-model-q6_k.bin",
+	"model": "zh-alpaca2-models/7b/ggml-model-q6_k.gguf",
 	"prompt": " [INST] <<SYS>>\nYou are a helpful assistant. 你是一个乐于助人的助手。\n<</SYS>>\n\n请列举5条文明乘车的建议 [/INST]",
 	"stop": true,
 	"stopped_eos": true,
