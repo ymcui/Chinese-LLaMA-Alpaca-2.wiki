@@ -51,7 +51,7 @@ SYSTEM='You are a helpful assistant. 你是一个乐于助人的助手。'
 FIRST_INSTRUCTION=$2
 
 ./main -m $1 \
---color -i -c 4096 -t 8 --temp 0.5 --top_k 40 --top_p 0.9 --repeat_penalty 1.1 -eps 1e-5 \
+--color -i -c 4096 -t 8 --temp 0.5 --top_k 40 --top_p 0.9 --repeat_penalty 1.1 \
 --in-prefix-bos --in-prefix ' [INST] ' --in-suffix ' [/INST]' -p \
 "[INST] <<SYS>>
 $SYSTEM
@@ -95,7 +95,7 @@ $ ./chat.sh zh-models/7B/ggml-model-q4_0.gguf '请列举5条文明乘车的建�
 测试命令：
 
 ```bash
-$ ./perplexity -m zh-models/7B/ggml-model-q4_0.gguf -f test.txt -c 4096 -eps 1e-5 -ngl 1
+$ ./perplexity -m zh-models/7B/ggml-model-q4_0.gguf -f test.txt -c 4096 -ngl 1
 ```
 
 #### Chinese-LLaMA-2-7B
@@ -121,10 +121,10 @@ $ ./perplexity -m zh-models/7B/ggml-model-q4_0.gguf -f test.txt -c 4096 -eps 1e-
 
 llama.cpp还提供架设server的功能，用于API调用、架设简易demo等用途。
 
-运行以下命令启动server，二进制文件`./server`在llama.cpp根目录，服务默认监听`127.0.0.1:8080`。这里指定模型路径、上下文窗口大小、eps（Llama-2需要设置为1e-5）。如果需要使用GPU解码，也可指定`-ngl`参数。
+运行以下命令启动server，二进制文件`./server`在llama.cpp根目录，服务默认监听`127.0.0.1:8080`。这里指定模型路径、上下文窗口大小。如果需要使用GPU解码，也可指定`-ngl`参数。
 
 ```bash
-$ ./server -m ./zh-models/7B/ggml-model-q4_0.gguf -c 4096 -eps 1e-5 -ngl 1
+$ ./server -m ./zh-models/7B/ggml-model-q4_0.gguf -c 4096 -ngl 1
 ```
 
 服务启动后，即可通过多种方式进行调用，例如利用`curl`命令。以下是一个示例脚本（同时存放在`scripts/llamacpp/server_curl_example.sh`），将Alpaca-2的模板进行包装并利用`curl`命令进行API访问。
