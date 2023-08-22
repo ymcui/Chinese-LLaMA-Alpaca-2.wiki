@@ -2,7 +2,7 @@
 
 ### ⚠️重要提示⚠️
 
-- **该代码仅适用于特定PEFT版本，请从源码安装[commit id为13e53fc的Peft](https://github.com/huggingface/peft/tree/13e53fc)。** 如果使用其他版本的PEFT，不能保证模型可以正常训练。
+- **该代码仅适用于特定PEFT版本，运行脚本前请依照[requirements](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/blob/main/requirements.txt)安装要求的依赖版本**
 
 - 运行前确保拉取仓库最新版代码：`git pull`
 
@@ -87,11 +87,10 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_pt_with_peft.py \
 
 这里列出的其他训练相关超参数，尤其是学习率以及和total batch size大小相关参数仅供参考。请在实际使用时根据数据情况以及硬件条件进行配置。
 
-### 节省显存小提示
+### 关于显存占用
 
 * 如果机器的显存比较紧张，可以删去脚本中的`--modules_to_save ${modules_to_save} \`, 即不训练embed_tokens和lm_head（这两部分参数量较大），只训练LoRA参数。
   * 仅可在基于中文LLaMA-2或Alpaca-2的基础上训练时进行此操作
-  * 如果执行修改后程序报错，请删除`--gradient_checkpointing \`再尝试
 * 减小`block_size`也可降低训练时显存占用，如可将`block_size`设置为256。
 
 

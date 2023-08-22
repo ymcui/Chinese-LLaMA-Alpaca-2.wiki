@@ -2,7 +2,7 @@
 
 ### ⚠️重要提示⚠️
 
-- **该代码仅适用于特定PEFT版本，运行脚本前请从源码安装[commit id为13e53fc的Peft](https://github.com/huggingface/peft/tree/13e53fc)。**
+- **该代码仅适用于特定PEFT版本，运行脚本前请依照[requirements](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/blob/main/requirements.txt)安装要求的依赖版本**
 - **如果使用其他版本的PEFT或修改部分训练参数设置(如不使用deepspeed)，不能保证模型可以正常训练。**
 
 - 运行前确保拉取仓库最新版代码：`git pull`
@@ -71,9 +71,7 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_sft_with_peft.py \
     --lora_dropout ${lora_dropout} \
     --torch_dtype float16 \
     --validation_file ${validation_file} \
-    --peft_path ${peft_model} \
-    --gradient_checkpointing \
-    --ddp_find_unused_parameters False
+    --peft_path ${peft_model}
 
 ```
 
@@ -105,11 +103,10 @@ Stanford Alpaca格式如下：
 
 这里列出的其他训练相关超参数（尤其是学习率，以及和total batch size大小相关的参数）仅供参考。请在实际使用时根据数据情况以及硬件条件进行配置。
 
-### 节省显存小提示
+### 关于显存占用
 
-* 如果机器的显存比较紧张，可以删去脚本中的`--modules_to_save ${modules_to_save} \`, 即不训练embed_tokens和lm_head（这两部分参数量较大），只训练LoRA参数。
+* 默认配置训练llama，单卡24G会OOM，可以删去脚本中的`--modules_to_save ${modules_to_save} \`, 即不训练embed_tokens和lm_head（这两部分参数量较大），只训练LoRA参数，单卡使用显存约21G。
   * 如果是在已有LoRA基础上继续微调，需要修改`peft_path`下的`adapter_config.json`文件，改为`"modules_to_save": null`
-  * 如果执行修改后程序报错，请删除`--gradient_checkpointing \`再尝试
 * 减小`max_seq_length`也可降低训练时显存占用，可将`max_seq_length`设置为256或者更短。
 
 ### 使用多机多卡
