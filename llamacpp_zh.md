@@ -8,7 +8,7 @@
 
 ### Step 1: 克隆和编译llama.cpp
 
-1. （可选）如果已下载旧版仓库，建议`git pull`拉取最新代码，并执行`make clean`进行清理
+1. （可选）如果已下载旧版仓库，建议`git pull`拉取最新代码，**并执行`make clean`进行清理**
 1. 拉取最新版llama.cpp仓库代码
 
 ```bash
@@ -21,9 +21,17 @@ $ git clone https://github.com/ggerganov/llama.cpp
 $ make
 ```
 
-- **Windows/Linux用户**：推荐与[BLAS（或cuBLAS如果有GPU）一起编译](https://github.com/ggerganov/llama.cpp#blas-build)，可以提高prompt处理速度，参考：[llama.cpp#blas-build](https://github.com/ggerganov/llama.cpp#blas-build)
+**Windows/Linux用户**如需启用GPU推理，则推荐与[BLAS（或cuBLAS如果有GPU）一起编译](https://github.com/ggerganov/llama.cpp#blas-build)，可以提高prompt处理速度。以下是和cuBLAS一起编译的命令，适用于NVIDIA相关GPU。参考：[llama.cpp#blas-build](https://github.com/ggerganov/llama.cpp#blas-build)
 
-- **macOS用户**：无需额外操作，llama.cpp已对ARM NEON做优化，并且已自动启用BLAS。M系列芯片推荐使用Metal启用GPU推理，显著提升速度。只需将编译命令改为：`LLAMA_METAL=1 make`，参考[llama.cpp#metal-build](https://github.com/ggerganov/llama.cpp#metal-build)
+```bash
+$ make LLAMA_CUBLAS=1
+```
+
+**macOS用户**无需额外操作，llama.cpp已对ARM NEON做优化，并且已自动启用BLAS。M系列芯片推荐使用Metal启用GPU推理，显著提升速度。只需将编译命令改为：`LLAMA_METAL=1 make`，参考[llama.cpp#metal-build](https://github.com/ggerganov/llama.cpp#metal-build)
+
+```bash
+$ LLAMA_METAL=1 make
+```
 
 
 ###  Step 2: 生成量化版本模型
