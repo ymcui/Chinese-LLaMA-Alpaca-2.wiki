@@ -245,7 +245,7 @@ json返回体：
 
 - `do_sample`: 启用随机采样策略。默认为true。
 
-`stream`: OpenAI格式的流式返回。默认为false，设置为true时，会按照OpenAI的格式流式返回数据，可以作为任意基于ChatGPT的应用的后端。
+- `stream`: OpenAI格式的流式返回。默认为false，设置为true时，会按照OpenAI的格式流式返回数据，可以作为任意基于ChatGPT的应用的后端。
 
 ### 文本嵌入向量（text embedding）
 
