@@ -48,6 +48,7 @@ $ ./quantize ./zh-models/7B/ggml-model-f16.gguf ./zh-models/7B/ggml-model-q4_0.g
 由于本项目推出的Alpaca-2使用了Llama-2-chat的指令模板，请首先将本项目的`scripts/llama-cpp/chat.sh`拷贝至llama.cpp的根目录。`chat.sh`文件的内容形如，内部嵌套了聊天模板和一些默认参数，可根据实际情况进行修改。
 
 - GPU推理：通过Metal编译则只需在`./main`中指定`-ngl 1`；cuBLAS编译需要指定offload层数，例如`-ngl 40`表示offload 40层模型参数到GPU
+- **加载长上下文模型（16K）时必须额外指定`--rope-scale 4`**
 
 ```bash
 #!/bin/bash
