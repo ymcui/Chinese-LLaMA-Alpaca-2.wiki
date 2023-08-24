@@ -11,7 +11,7 @@ This implementation is based on [vLLM](https://github.com/vllm-project/vllm) for
 Install dependencies
 
 ``` shell
-pip install fastapi uvicorn shortuuid vllm
+pip install fastapi uvicorn shortuuid vllm fschat
 ```
 
 Start script
@@ -28,7 +28,7 @@ Parameter explanation
 
 - `--tokenizer-mode {tokenizer-mode}`: The mode of the tokenizer. When using models based on LLaMA/Llama-2, this is set to `slow`.
 
-- `--tensor_parallel_size {tensor_parallel_size}`: The number of GPUs used. The default is 1.
+- `--tensor-parallel-size {tensor_parallel_size}`: The number of GPUs used. The default is 1.
 
 - `--served-model-name {served-model-name}`: The model name used in the API. If using the Chinese Alpaca-2 series model, the model name must include `chinese-llama-alpaca-2`.
 
