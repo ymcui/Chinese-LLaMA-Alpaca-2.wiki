@@ -30,3 +30,7 @@ Answer: You can troubleshoot the issue from the perspectives of dependent versio
 - The required peft version is 0.3.0.dev0, which can be installed using `pip install git+https://github.com/huggingface/peft.git@13e53fc`.
 - For the sft script, if `max_seq_length` is set to 1024, or for the pt script, if `block_size` is set to 1024, you can delete the existing data cache and modify the length to 512 to continue training.
 - `per_device_train_batch_size` is set to 1; setting it higher will result in an OOM error.
+
+### Question 8: Can the 16K long-context version model replace the standard version model?
+
+Answer: This depends on the usage scenario. If you're mainly dealing with contexts within 4K, it's recommended to use the standard version model. If you're primarily dealing with 8K-16K contexts, then the 16K long-context version model is recommended. Both of the above models can be further extended in context length using the NTK method (without additional training). It should be noted that using the 16K model requires inference scripts or third-party tools that support the customized RoPE feature, rather than using it directly like the standard model. It is advisable to carefully read the project's Wiki to ensure the 16K model is loaded and used correctly.
