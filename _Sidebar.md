@@ -13,6 +13,7 @@
 - **效果与评测**
   - [C-Eval推理脚本](./ceval_zh)
   - [CMMLU推理脚本](./cmmlu_zh)
+  - [LongBench推理脚本](./longbench_zh)
 - **训练脚本**
   - [预训练脚本](./pt_scripts_zh)
   - [指令精调脚本](./sft_scripts_zh)
@@ -34,6 +35,7 @@
 - **System Performance**
   - [C-Eval Inference Script](./ceval_en) 
   - [CMMLU Inference Script](./cmmlu_en) 
+  - [LongBench Inference Script](./longbench_en) 
 - **Training Scripts**
   - [Pre-training Scripts](./pt_scripts_en)
   - [Instruction Fine-tuning Scripts](./sft_scripts_en)
