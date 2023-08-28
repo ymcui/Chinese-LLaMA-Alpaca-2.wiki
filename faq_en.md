@@ -34,3 +34,11 @@ Answer: You can troubleshoot the issue from the perspectives of dependent versio
 ### Question 8: Can the 16K long-context version model replace the standard version model?
 
 Answer: This depends on the usage scenario. If you're mainly dealing with contexts within 4K, it's recommended to use the standard version model. If you're primarily dealing with 8K-16K contexts, then the 16K long-context version model is recommended. Both of the above models can be further extended in context length using the NTK method (without additional training). It should be noted that using the 16K model requires inference scripts or third-party tools that support the customized RoPE feature, rather than using it directly like the standard model. It is advisable to carefully read the project's Wiki to ensure the 16K model is loaded and used correctly.
+
+### Question 9: How to interprete the results of third-party benchmarks?
+
+Answer: We noticed that there are many benchmarks for LLM evaluation, which provides different views for this purpose. As a kind remider, until now, we only officially submitted to C-Eval benchmark (results without asterisks). **We did not submit our model to other benchmark, so we can not guarantee the correctness of these results.** If you need reproducible results (especially for academic purposes), you are kindly advised to refer to the results in our project's README (and technical report). We provide reproducible inference scripts for these numbers to ensure that our models are performed as expected in a correct way.
+
+### Question 10: Will you release 34B or 70B models?
+
+Answer: Meta did not release 34B model yet, and thus we will make decisions after that. In the meantime, please consider using our Chinese-LLaMA-Plus-33B and Chinese-Alpaca-Pro-33B models from our [first generation project](https://github.com/ymcui/Chinese-LLaMA-Alpaca). Considering training cost and effectiveness, we are not planning to work on 70B model at the moment.
