@@ -128,7 +128,9 @@ This is where the LlamaCpp model is defined. You can pass in more custom paramet
 - rope_freq_scale: Default value is 1.0. **If you are using 16K context model, please change this value to `0.25`.**
 
 ```python
-llm = LlamaCpp(model_path=model_path, max_tokens=model_n_ctx, callbacks=callbacks, verbose=False, n_threads=8, n_ctx=model_n_ctx, n_gpu_layers=1, rope_freq_scale=1.0)
+llm = LlamaCpp(model_path=model_path, max_tokens=model_n_ctx, 
+               callbacks=callbacks, verbose=False, 
+               n_threads=8, n_ctx=model_n_ctx, n_gpu_layers=1, rope_freq_scale=1.0)
 ```
 
 #### Work with Alpaca-2 Instruction Template
@@ -138,7 +140,8 @@ The default decoding method does not include any instruction templates. Next, we
 Open `privateGPT.py` and find the following statement (around line 40, may vary depending on the version).
 
 ```python
-qa = RetrievalQA.from_chain_type(llm=llm, chain_type="stuff", retriever=retriever, return_source_documents= not args.hide_source)
+qa = RetrievalQA.from_chain_type(llm=llm, chain_type="stuff", 
+                                 retriever=retriever, return_source_documents= not args.hide_source)
 ```
 
 Replace with the following code (note the adjustment of the indent):
@@ -152,9 +155,12 @@ alpaca2_prompt_template = (
 )
 
 from langchain import PromptTemplate
-input_with_prompt = PromptTemplate(template=alpaca2_prompt_template, input_variables=["context", "question"])
+input_with_prompt = PromptTemplate(template=alpaca2_prompt_template, 
+                                   input_variables=["context", "question"])
 
-qa = RetrievalQA.from_chain_type(llm=llm, chain_type="stuff", retriever=retriever, return_source_documents= not args.hide_source, chain_type_kwargs={"prompt": input_with_prompt})
+qa = RetrievalQA.from_chain_type(llm=llm, chain_type="stuff", retriever=retriever, 
+                                 return_source_documents= not args.hide_source, 
+                                 chain_type_kwargs={"prompt": input_with_prompt})
 ```
 
 Refer to the example code here >>> [scripts/privategpt/privateGPT.py](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/tree/main/scripts/privategpt/privateGPT.py)

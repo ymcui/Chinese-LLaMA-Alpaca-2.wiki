@@ -129,7 +129,9 @@ llm = LlamaCpp(model_path=model_path, max_tokens=model_n_ctx, callbacks=callback
 - rope_freq_scale：默认设置为1.0，无需修改。**但如果使用16K长上下文版模型，请设置为`rope_freq_scale=0.25`**
 
 ```python
-llm = LlamaCpp(model_path=model_path, max_tokens=model_n_ctx, callbacks=callbacks, verbose=False, n_threads=8, n_ctx=model_n_ctx, n_gpu_layers=1, rope_freq_scale=1.0)
+llm = LlamaCpp(model_path=model_path, max_tokens=model_n_ctx, 
+               callbacks=callbacks, verbose=False, 
+               n_threads=8, n_ctx=model_n_ctx, n_gpu_layers=1, rope_freq_scale=1.0)
 ```
 
 #### 嵌套Alpaca-2指令模板
@@ -139,7 +141,8 @@ llm = LlamaCpp(model_path=model_path, max_tokens=model_n_ctx, callbacks=callback
 打开`privateGPT.py`查找以下语句（大约40行左右，根据不同版本有所不同）。
 
 ```python
-qa = RetrievalQA.from_chain_type(llm=llm, chain_type="stuff", retriever=retriever, return_source_documents= not args.hide_source)
+qa = RetrievalQA.from_chain_type(llm=llm, chain_type="stuff", 
+                                 retriever=retriever, return_source_documents= not args.hide_source)
 ```
 
 替换为以下代码（注意调整indent）：
@@ -153,9 +156,12 @@ alpaca2_prompt_template = (
 )
 
 from langchain import PromptTemplate
-input_with_prompt = PromptTemplate(template=alpaca2_prompt_template, input_variables=["context", "question"])
+input_with_prompt = PromptTemplate(template=alpaca2_prompt_template, 
+                                   input_variables=["context", "question"])
 
-qa = RetrievalQA.from_chain_type(llm=llm, chain_type="stuff", retriever=retriever, return_source_documents= not args.hide_source, chain_type_kwargs={"prompt": input_with_prompt})
+qa = RetrievalQA.from_chain_type(llm=llm, chain_type="stuff", retriever=retriever, 
+                                 return_source_documents= not args.hide_source, 
+                                 chain_type_kwargs={"prompt": input_with_prompt})
 ```
 
 相关示例代码参考 >>> [scripts/privategpt/privateGPT.py](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/tree/main/scripts/privategpt/privateGPT.py)
