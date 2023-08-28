@@ -64,7 +64,7 @@ TARGET_SOURCE_CHUNKS=4
 - MODEL_TYPE：填写LlamaCpp
 - PERSIST_DIRECTORY：填写分析文件存放位置，这里会在privateGPT根目录创建一个`db`目录
 - MODEL_PATH：指向大模型存放位置，这里指向的是llama.cpp支持的GGML文件
-- MODEL_N_CTX：大模型的最大token限制，设置为4096（同llama.cpp `-c`参数）
+- MODEL_N_CTX：大模型的最大token限制，设置为4096（同llama.cpp `-c`参数）。16K长上下文版模型可适当调高，不超过16384（16K）。
 - MODEL_N_BATCH：prompt批处理大小（同llama.cpp `-b`参数）
 - EMBEDDINGS_MODEL_NAME：SentenceTransformers词向量模型位置，可以指定HuggingFace上的路径（会自动下载），其他官方支持的模型可参考：https://www.sbert.net/docs/pretrained_models.html
 - TARGET_SOURCE_CHUNKS：用于解答问题的chunk数量
@@ -126,9 +126,10 @@ llm = LlamaCpp(model_path=model_path, max_tokens=model_n_ctx, callbacks=callback
 - n_threads：与llama.cpp中的`-n`参数一致，定义解码线程数量，有助于提升解码速度，请根据实际物理核心数酌情配置
 - n_ctx：与llama.cpp中的`-c`参数一致，定义上下文窗口大小，默认512，这里设置为配置文件的`model_n_ctx`数量，即4096
 - n_gpu_layers：与llama.cpp中的`-ngl`参数一致，定义使用GPU的offload层数；苹果M系列芯片指定为`1`即可
+- rope_freq_scale：默认设置为1.0，无需修改。**但如果使用16K长上下文版模型，请设置为`rope_freq_scale=0.25`**
 
 ```python
-llm = LlamaCpp(model_path=model_path, max_tokens=model_n_ctx, callbacks=callbacks, verbose=False, n_threads=8, n_ctx=model_n_ctx, n_gpu_layers=1)
+llm = LlamaCpp(model_path=model_path, max_tokens=model_n_ctx, callbacks=callbacks, verbose=False, n_threads=8, n_ctx=model_n_ctx, n_gpu_layers=1, rope_freq_scale=1.0)
 ```
 
 #### 嵌套Alpaca-2指令模板

@@ -64,7 +64,7 @@ TARGET_SOURCE_CHUNKS=4
 - MODEL_TYPE: Fill in as LlamaCpp
 - PERSIST_DIRECTORY: Specify where the analysis files are stored. A `db` directory will be created in the root directory of privateGPT.
 - MODEL_PATH: Point to where the large model is stored, which in this case is a GGML file supported by llama.cpp.
-- MODEL_N_CTX: The maximum token limit of the large model, set to 4096 (same as the `-c` parameter in llama.cpp).
+- MODEL_N_CTX: The maximum token limit of the large model, set to 4096 (same as the `-c` parameter in llama.cpp). You can increase this value with no bigger than 16384 (16K) for long-context 16K model series.
 - MODEL_N_BATCH: Size of the prompt batch processing (same as the `-b` parameter in llama.cpp).
 - EMBEDDINGS_MODEL_NAME: Location of the SentenceTransformers word vector model. You can specify the path on HuggingFace (it will be automatically downloaded). For other officially supported models, refer to: https://www.sbert.net/docs/pretrained_models.html
 - TARGET_SOURCE_CHUNKS: Number of chunks used to answer questions.
@@ -125,9 +125,10 @@ This is where the LlamaCpp model is defined. You can pass in more custom paramet
 - n_threads: Consistent with the `-n` parameter in llama.cpp, defining the number of decoding threads, which helps increase decoding speed. Adjust according to the actual number of physical cores.
 - n_ctx: Consistent with the `-c` parameter in llama.cpp, defining the context window size. The default is 512. Here it is set to the `model_n_ctx` quantity in the configuration file, which is 4096.
 - n_gpu_layers: Consistent with the `-ngl` parameter in llama.cpp, defining the number of offload layers using GPU; Apple M series chips can be set to `1`.
+- rope_freq_scale: Default value is 1.0. **If you are using 16K context model, please change this value to `0.25`.**
 
 ```python
-llm = LlamaCpp(model_path=model_path, max_tokens=model_n_ctx, callbacks=callbacks, verbose=False, n_threads=8, n_ctx=model_n_ctx, n_gpu_layers=1)
+llm = LlamaCpp(model_path=model_path, max_tokens=model_n_ctx, callbacks=callbacks, verbose=False, n_threads=8, n_ctx=model_n_ctx, n_gpu_layers=1, rope_freq_scale=1.0)
 ```
 
 #### Work with Alpaca-2 Instruction Template
