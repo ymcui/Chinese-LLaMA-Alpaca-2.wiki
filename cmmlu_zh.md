@@ -1,15 +1,15 @@
-# CMMLU推理脚本
+## CMMLU推理脚本
 本项目在[CMMLU评测数据集](https://github.com/haonan-li/CMMLU)上测试了相关模型效果，其中测试集包含11K个选择题，涵盖67个学科。
 
 接下来将介绍CMMLU数据集的预测方法
-# 数据准备
+### 数据准备
 从[CMMLU官方](https://github.com/haonan-li/CMMLU)指定路径下载评测数据集，并解压至data文件夹：
 ~~~
 wget https://huggingface.co/datasets/haonan-li/cmmlu/resolve/main/cmmlu_v1_0_1.zip
 unzip cmmlu_v1_0_1.zip -d data
 ~~~
 将data文件夹放置于本项目的scripts/cmmlu目录下。
-# 运行预测脚本
+### 运行预测脚本
 运行以下脚本：
 
 ```bash
@@ -26,7 +26,7 @@ python eval.py \
     --input_dir data
 ```
 
-# 参数说明
+### 参数说明
 * model_path：待评测模型所在目录（完整的Chinese-LLaMA-2或Chinese-Alpaca-2模型，非LoRA）
 
 * cot：是否使用chain-of-thought
