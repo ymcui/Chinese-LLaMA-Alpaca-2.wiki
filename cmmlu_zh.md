@@ -51,7 +51,7 @@ python eval.py \
 
 * input_dir: 指定评测数据的路径
 
-# 评测输出
+### 评测输出
 * 模型预测完成后，生成目录outputs/take*，其中*代表数字，范围为0至n_times-1，分别储存了n_times次解码的结果。
 
 * outputs/take*下包含submission.json和summary.json两个json文件。
