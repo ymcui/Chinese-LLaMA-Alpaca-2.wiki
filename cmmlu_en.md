@@ -1,9 +1,9 @@
-# Inference Script for CMMLU
+## Inference Script for CMMLU
 This project tested the performance of the relevant models on [the CMMLU benchmark](https://github.com/haonan-li/CMMLU) dataset. The test set consists of 11K multiple-choice questions covering 67 subjects.
 
 In the following, we will introduce the prediction method for the CMMLU dataset.
 
-# Data Preparation
+### Data Preparation
 Download the dataset from the path specified in official [CMMLU](https://github.com/haonan-li/CMMLU), and unzip the file to the data folder:
 ~~~
 wget https://huggingface.co/datasets/haonan-li/cmmlu/resolve/main/cmmlu_v1_0_1.zip
@@ -11,7 +11,7 @@ unzip cmmlu_v1_0_1.zip -d data
 ~~~
 Move data to scripts/cmmlu directory of this project.
 
-# Runing the Evaluation Script
+### Runing the Evaluation Script
 Run the following script:
 
 ```bash
@@ -28,7 +28,7 @@ python eval.py \
     --input_dir data
 ```
 
-## Arguments
+### Arguments
 * model_path: Path to the model to be evaluated (the full Chinese-LLaMA-2 model or Chinese-Alpaca-2 model, not LoRA)
 
 * cot: Whether to use chain-of-thought
