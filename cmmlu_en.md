@@ -53,7 +53,7 @@ python eval.py \
 
 * input_dicr: Path to the CMMLU data
 
-# Evaluation Output
+### Evaluation Output
 * The evaluation script creates directories outputs\take* when finishing evaluation, where * is a number ranges from 0 to n_times-1, storing the results of the n_times repeated evaluations respectively.
 
 * In each outputs\take*, there will be a submission.json and a summary.json .
