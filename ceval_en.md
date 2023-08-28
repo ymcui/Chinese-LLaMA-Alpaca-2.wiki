@@ -2,7 +2,7 @@
 
 This project tested the performance of the relevant models on the [C-Eval benchmark](https://cevalbenchmark.com) dataset. The test set consists of 12.3K multiple-choice questions covering 52 subjects. 
 
-In the following, we will introduce the prediction method for the C-Eval dataset. Users can also refer to our Colab Notebook for reference: (link to be updated)
+In the following, we will introduce the prediction method for the C-Eval dataset.
 
 ### Data Preparation
 Download the dataset from the path specified in [official C-Eval](https://github.com/SJTU-LIT/ceval "Markdown"), and unzip the file to the `data` folder:
