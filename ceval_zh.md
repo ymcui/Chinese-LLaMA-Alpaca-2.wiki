@@ -3,7 +3,7 @@
 本项目在[C-Eval评测数据集](https://cevalbenchmark.com)上测试了相关模型效果，其中测试集包含12.3K个选择题，涵盖52个学科。
 
 
-接下来将介绍C-Eval数据集的预测方法，用户也可参考我们的Colab Notebook：(Link to be updated)
+接下来将介绍C-Eval数据集的预测方法。
 
 ### 数据准备
 
