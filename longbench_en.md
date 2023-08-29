@@ -16,62 +16,51 @@ pip install -r scripts/longbench/requirements.txt
 
 #### Dataset Preparation
 
-Run the following code in python to download and store datasets to `data_path`:
-
-```python
-data_path="path/to/longbench_data"
-from datasets import load_dataset
-import os
-datasets = ["hotpotqa", "2wikimqa", "musique", "dureader", "narrativeqa", "qasper", "multifieldqa_en", \
-    "multifieldqa_zh", "gov_report", "qmsum", "vcsum", "trec", "nq", "triviaqa", "lsht", "passage_count", \
-    "passage_retrieval_en", "passage_retrieval_zh", "lcc", "repobench-p"]
-
-for dataset in datasets:
-    data = load_dataset('THUDM/LongBench', dataset)
-    data.save_to_disk(os.path.join(data_path, dataset))
-```
-
+The inference script will automatically download the dataset from 🤗 Datasets.
 
 ### Runing the Evaluation Script
 
 Run the following script:
 ```bash
 model_path=path/to/chinese_llama2_or_alpaca2
-data_path=path/to/longbench_data
 output_path=path/to/output_dir
 data_class=zh
-gpus=0
-max_length=15872
+max_length=3584
 
 cd scripts/longbench
 python pred_llama2.py \
     --model_path ${model_path} \
-    --data_path ${data_path} \
     --predict_on ${data_class} \
     --output_dir ${output_dir} \
-    --max_length ${max_length} \
-    --gpus ${gpus} \
-    --alpha auto
+    --max_length ${max_length}
 ```
 
 #### Arguments
 
-* `model_path`: Path to the model to be evaluated (the **full** Chinese-LLaMA-2 model or Chinese-Alpaca-2 model, not LoRA).
-* `data_path`：Path to the LongBench data.
-* `predict_on`: The tasks to predict. Possible values are `en`，`zh`，`code` or their combination such as `en,zh,code`.
-* `output_dir`：Output directory of the predictions and logs.
-* `max_length`：Max length of the instructions. Notice that the lengths of system prompt and task-related prompt is not included.
-* `gpus`：Specify GPUs with this argument, such as `0,1`.
-* `alpha`： The scaling factor of NTK method, usually set to `sequence_length / mdoel_context_length * 2 - 1`, or simply set to `auto`.
+* `--model_path ${model_path}`: Path to the model to be evaluated (the **full** Chinese-LLaMA-2 model or Chinese-Alpaca-2 model, not LoRA).
+* `--predict_on {data_class}`: The tasks to predict. Possible values are `en`，`zh`，`code` or their combination such as `en,zh,code`.
+* `--output_dir ${output_dir}`：Output directory of the predictions and logs.
+* `--max_length ${max_length}`：Max length of the instructions. Notice that the lengths of system prompt and task-related prompt is not included.
+* `--gpus ${gpus}`：Specify GPUs with this argument, such as `0,1`.
+* `--alpha ${alpha}`： The scaling factor of NTK method, usually set to `sequence_length / mdoel_context_length * 2 - 1`, or simply set to `auto`.
+* `--e`：Predict on the LongBench-E dataset. See the official documentation for details of LongBench-E.
 
 
 
-When the script has finished running, the prediction files are stored under `${output_dir}/pred/`. Run the following command to compute metrics: 
+
+When the script has finished running, the prediction files are stored under `${output_dir}/pred/` or `${output_dir}/pred_e/` (depends on if testing on LongBench-E). Run the following command to compute metrics: 
 ```bash
 python eval.py --output_dir ${output_dir}
 ```
 
-The metrics are stored in `${output_dir}/result.json`. For example, the results of Chinese-Alpaca-2-7B on Chinese tasks (`--predict_on zh`) are:
+If testing on LongBench-E, provide `-e` when computing metrics:
+
+```bash
+python eval.py --output_dir ${output_dir} -e
+```
+
+The results are stored in `${output_dir}/result.json` or `${output_dir}/pred_e/result.json`. For example, the results of Chinese-Alpaca-2-7B on LongBench Chinese tasks (`--predict_on zh`) are:
+
 ```json
 {
     "vcsum": 8.72,
