@@ -2,7 +2,8 @@
 
 [LongBench](https://github.com/THUDM/LongBench/)是一个多任务、中英双语、针对大语言模型**长文本理解能力**的评测基准，覆盖了多个长文本应用场景。本项目在LongBench上测试了相关模型效果。
 
-接下来将介绍LongBench数据集的预测方法。
+接下来将介绍LongBench数据集的预测方法。也可参考Colab notebook：[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/10mZL_ba32tfYiM5ccXbBdWzgmiPDDpFx?usp=sharing)
+
 
 ### 环境与数据准备
 
