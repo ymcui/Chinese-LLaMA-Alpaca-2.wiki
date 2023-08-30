@@ -42,3 +42,7 @@ Answer: We noticed that there are many benchmarks for LLM evaluation, which prov
 ### Question 10: Will you release 34B or 70B models?
 
 Answer: Meta did not release 34B model yet, and thus we will make decisions after that. In the meantime, please consider using our Chinese-LLaMA-Plus-33B and Chinese-Alpaca-Pro-33B models from our [first generation project](https://github.com/ymcui/Chinese-LLaMA-Alpaca). Considering training cost and effectiveness, we are not planning to work on 70B model at the moment.
+
+### Question 11: Why the long-context model is 16K context, not 32K or 100K?
+
+Answer: The long-context models are really necessary for daily usage. Considering OpenAI's `gpt-3.5-turbo-16k` and `gpt-4-32k` API, we think that 16K-32K might be an appropriate range for long-context usage, and thus we release 16K model series in this spirit. Note that, if you need longer context support, you can always refer to our script to extend context size via NTK method (24K-32K) without further tuning.
