@@ -26,6 +26,7 @@ pip install -r scripts/longbench/requirements.txt
 model_path=path/to/chinese_llama2_or_alpaca2
 output_path=path/to/output_dir
 data_class=zh
+with_inst="true" # or "false" or "auto"
 max_length=3584
 
 cd scripts/longbench
@@ -33,6 +34,7 @@ python pred_llama2.py \
     --model_path ${model_path} \
     --predict_on ${data_class} \
     --output_dir ${output_dir} \
+    --with_inst ${with_inst} \
     --max_length ${max_length}
 ```
 
@@ -42,6 +44,11 @@ python pred_llama2.py \
 * `--predict_on {data_class}`: 指定待预测的任务，可以为`en`，`zh`，`code`，或它们的组合，以逗号分隔，如`en,zh,code`
 * `--output_dir ${output_dir}`：评测结果的输出目录
 * `--max_length ${max_length}`：指令的最大长度。注意此长度不包括system prompt以及任务相关prompt在内。  
+* `--with_inst ${with_inst}`：在构建模型的输入指令时是否使用Chinese-Alpaca-2的prompt及模版：
+  - `true`：所有任务上都使用prompt及模版
+  - `false`：所有任务上都**不**使用prompt及模版
+  - `auto`：只在**部分**任务上使用prompt及模版（LongBench官方的策略）
+  建议在使用Alpaca模型时，设置为`auto`；使用LLaMA模型时，设置为`false`。
 * `--gpus ${gpus}`：如需指定特定的GPU，请使用此参数，如`0,1`。
 * `--alpha ${alpha}`： NTK上下文扩展方法系数。一般设为`待处理文本长度 / 模型上下文长度 * 2 - 1`。或更方便地设为`auto`即可。
 * `--e`：在LongBench-E数据集上进行预测。参考LongBench官方文档以了解LongBench-E的详细说明。
@@ -62,10 +69,10 @@ python eval.py --output_dir ${output_dir} -e
 
 ```json
 {
-    "vcsum": 8.72,
-    "lsht": 21.75,
-    "multifieldqa_zh": 32.81,
-    "dureader": 11.84,
-    "passage_retrieval_zh": 4.5
+    "lsht": 20.5,
+    "multifieldqa_zh": 32.74,
+    "passage_retrieval_zh": 4.5,
+    "vcsum": 11.52,
+    "dureader": 16.59
 }
 ```

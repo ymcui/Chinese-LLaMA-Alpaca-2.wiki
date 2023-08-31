@@ -25,6 +25,7 @@ Run the following script:
 model_path=path/to/chinese_llama2_or_alpaca2
 output_path=path/to/output_dir
 data_class=zh
+with_inst="true" # or "false" or "auto"
 max_length=3584
 
 cd scripts/longbench
@@ -32,6 +33,7 @@ python pred_llama2.py \
     --model_path ${model_path} \
     --predict_on ${data_class} \
     --output_dir ${output_dir} \
+    --with_inst ${with_inst} \
     --max_length ${max_length}
 ```
 
@@ -41,6 +43,11 @@ python pred_llama2.py \
 * `--predict_on {data_class}`: The tasks to predict. Possible values are `en`，`zh`，`code` or their combination such as `en,zh,code`.
 * `--output_dir ${output_dir}`：Output directory of the predictions and logs.
 * `--max_length ${max_length}`：Max length of the instructions. Notice that the lengths of system prompt and task-related prompt is not included.
+* `--with_inst ${with_inst}`：Whether use the system prompt and template of Chinese-Alpaca-2 when constructing the instructions:
+  - `true`：Use the system prompt and template on **all** tasks
+  - `false`：Use the system prompt and template on **none** of tasks
+  - `auto`：Use the system prompt and template on **some** tasks (default strategy of LongBench official code)
+  We suggest setting `--with_inst` to `auto` when testing Alpaca; setting `--with_inst` to `false` when testing LLaMA.
 * `--gpus ${gpus}`：Specify GPUs with this argument, such as `0,1`.
 * `--alpha ${alpha}`： The scaling factor of NTK method, usually set to `sequence_length / mdoel_context_length * 2 - 1`, or simply set to `auto`.
 * `--e`：Predict on the LongBench-E dataset. See the official documentation for details of LongBench-E.
@@ -63,10 +70,10 @@ The results are stored in `${output_dir}/result.json` or `${output_dir}/pred_e/r
 
 ```json
 {
-    "vcsum": 8.72,
-    "lsht": 21.75,
-    "multifieldqa_zh": 32.81,
-    "dureader": 11.84,
-    "passage_retrieval_zh": 4.5
+    "lsht": 20.5,
+    "multifieldqa_zh": 32.74,
+    "passage_retrieval_zh": 4.5,
+    "vcsum": 11.52,
+    "dureader": 16.59
 }
 ```
