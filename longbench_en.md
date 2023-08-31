@@ -2,7 +2,7 @@
 
 [LongBench](https://github.com/THUDM/LongBench/) is a benchmark for bilingual, multitask, and comprehensive assessment of **long context understanding** capabilities of large language models. This project tested the performance of the relevant models on the LongBench dataset.
 
-In the following, we will introduce the prediction method for the LongBench dataset.
+In the following, we will introduce the prediction method for the LongBench dataset. Users can also refer to our Colab notebook: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/10mZL_ba32tfYiM5ccXbBdWzgmiPDDpFx?usp=sharing)
 
 ### Preparation
 
