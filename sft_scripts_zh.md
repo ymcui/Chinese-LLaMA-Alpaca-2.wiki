@@ -71,7 +71,8 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_sft_with_peft.py \
     --lora_dropout ${lora_dropout} \
     --torch_dtype float16 \
     --validation_file ${validation_file} \
-    --peft_path ${peft_model}
+    --peft_path ${peft_model} \
+    --load_in_kbits
 
 ```
 
@@ -80,6 +81,7 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_sft_with_peft.py \
 * `--dataset_dir`: 指令精调数据的目录，包含一个或多个以`json`结尾的Stanford Alpaca格式的指令精调数据文件
 * `--validation_file`: 用作验证集的**单个指令精调文件**，以`json`结尾，同样遵循Stanford Alpaca格式
 * `--flash_attn`: 启用FlashAttention-2加速训练
+* `--load_in_kbits`: 可选择参数为16/8/4，即使用fp16或8bit/4bit量化进行模型训练，默认fp16训练。
 
 Stanford Alpaca格式如下：
 ```

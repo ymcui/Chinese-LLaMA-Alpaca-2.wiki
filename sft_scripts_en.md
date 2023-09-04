@@ -83,6 +83,8 @@ Some parameters are self-explanatory. Partial parameter explanations are as foll
 * `--tokenizer_name_or_path`: Directory containing the Chinese-LLaMA-2 tokenizer. ⚠️ **In this project, the LLaMA-2 model and Alpaca-2 model use the same tokenizer, they are not distinguished anymore.**
 * `--dataset_dir`: Directory containing the instruction fine-tuning data, including one or more instruction fine-tuning data files in the Stanford Alpaca format ending with `json`.
 * `--validation_file`: The **single instruction fine-tuning file** used for the validation set, also in the Stanford Alpaca format and ending with `json`.
+* `--flash_attn`: FlashAttention-2 training enabled
+* `--load_in_kbits`: The selectable options are 16/8/4, which means using fp16 or 8-bit/4-bit quantization for model training. The default is fp16 training.
 
 The Stanford Alpaca format is as follows:
 
@@ -107,11 +109,10 @@ The script supports the following training modes. Unsupported modes are not list
 
 The other listed training-related hyperparameters (especially the learning rate, and parameters related to the total batch size) are for reference only. Please configure them according to the data situation and hardware conditions when actually using.
 
-### Tips for Saving Memory
+### VRAM Usage
 
 * If your machine's memory is tight, you can delete `--modules_to_save ${modules_to_save} \` from the script, i.e., don't train embed_tokens and lm_head (these two parts have a larger parameter volume), only train the LoRA parameters.
   * If you are fine-tuning based on existing LoRA, you need to modify the `adapter_config.json` file under `peft_path`, change to `"modules_to_save": null`
-  * If an error occurs after the modification, please delete `--gradient_checkpointing \` and try again
 * Reducing `max_seq_length` can also lower the memory usage during training, for example, you can set `block_size` to 256.
 
 ### Use Multiple Machines and Cards

@@ -67,6 +67,7 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_pt_with_peft.py \
     --modules_to_save ${modules_to_save} \
     --lora_dropout ${lora_dropout} \
     --torch_dtype float16 \
+    --load_in_kbits 16 \
     --gradient_checkpointing \
     --ddp_find_unused_parameters False
 ```
@@ -84,15 +85,16 @@ The explanation of other parts of the parameters is as follows:
 
 * `--dataset_dir`: Directory of pre-training data, which can contain multiple plain text files ending with `txt`
 * `--data_cache_dir`: Specify a directory for storing data cache files
-
+* `--flash_attn`: FlashAttention-2 training enabled
+* `--load_in_kbits`: The selectable options are [16,8,4], which means using fp16 or 8-bit/4-bit quantization for model training. The default is fp16 training.
 The other listed training-related hyperparameters, especially the learning rate and parameters related to the total batch size, are for reference only. Please configure them according to the data situation and hardware conditions in actual use.
 
 ### Tips to Save Memory
 
 * If your machine's memory is tight, you can remove `--modules_to_save ${modules_to_save} \` from the script, i.e., do not train embed_tokens and lm_head (these two parts have a large number of parameters), only train LoRA parameters.
   * This operation can only be performed when training based on Chinese LLaMA-2 or Alpaca-2
-  * If an error occurs after the modification, please delete `--gradient_checkpointing \` and try again
 * Reducing `block_size` can also reduce memory usage during training, such as setting `block_size` to 256.
+* Enabling `gradient_checkpointing` can effectively reduce VRAM usage, but it may slow down the training speed.
 
 
 ### Multi-machine Multi-card Training
