@@ -66,6 +66,7 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_pt_with_peft.py \
     --modules_to_save ${modules_to_save} \
     --lora_dropout ${lora_dropout} \
     --torch_dtype float16 \
+    --load_in_kbits 16 \
     --gradient_checkpointing \
     --ddp_find_unused_parameters False
 ```
@@ -84,6 +85,7 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_pt_with_peft.py \
 * `--dataset_dir`: 预训练数据的目录，可包含多个以`txt`结尾的纯文本文件
 * `--data_cache_dir`: 指定一个存放数据缓存文件的目录
 * `--flash_attn`: 启用FlashAttention-2加速训练
+* `--load_in_kbits`: 可选择参数为16/8/4，即使用fp16或8bit/4bit量化进行模型训练，默认fp16训练。
 
 这里列出的其他训练相关超参数，尤其是学习率以及和total batch size大小相关参数仅供参考。请在实际使用时根据数据情况以及硬件条件进行配置。
 
@@ -92,6 +94,7 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_pt_with_peft.py \
 * 如果机器的显存比较紧张，可以删去脚本中的`--modules_to_save ${modules_to_save} \`, 即不训练embed_tokens和lm_head（这两部分参数量较大），只训练LoRA参数。
   * 仅可在基于中文LLaMA-2或Alpaca-2的基础上训练时进行此操作
 * 减小`block_size`也可降低训练时显存占用，如可将`block_size`设置为256。
+* 开启gradient_checkpointing可有效降低显存占用，但是会拖慢训练速度。
 
 
 ### 使用多机多卡训练
