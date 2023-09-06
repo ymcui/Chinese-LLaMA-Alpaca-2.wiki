@@ -51,3 +51,23 @@
 ### 问题12：为什么Alpaca模型会回复说自己是ChatGPT？
 
 答：**我们在训练Alpaca类模型的时候并没有加入任何身份数据**，因此模型的输出主要取决于SFT阶段的训练数据情况。由于SFT数据中添加了大量的ChatGPT爬取的数据，模型更倾向于拟合ChatGPT的行为，因此会回复自己是ChatGPT。建议用户不必纠结这一点，如有需要可以自行构造身份数据，在我们模型的基础上进一步精调。
+
+### 问题13：为什么`pt_lora_mdoel`或者`sft_lora_model`下的`adapter_model.bin`只有几百k？
+
+答：出现这种情况的原因是采用了deepspeed zero3训练。假如第50步中间模型的目录如下：
+```
+|-- checkpoint-50
+    |-- global_step50
+    |-- sft_lora_model
+    |   |-- adapter_config.json 471
+    |   |-- adapter_model.bin 127K 
+    |   |-- special_tokens_map.json 435 
+    |   |-- tokenizer.model 825K
+    |   |-- tokenizer_config.json 766 
+    |-- adapter_config.json 471
+    |-- adapter_model.bin 1.2G
+    |-- latest
+    |-- rng_state_0.pth
+    ···
+```
+则可以使用checkpoint-50文件夹下的`adapter_model.bin`进行合并。
