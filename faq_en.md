@@ -46,3 +46,7 @@ Answer: Meta did not release 34B model yet, and thus we will make decisions afte
 ### Question 11: Why the long-context model is 16K context, not 32K or 100K?
 
 Answer: The long-context models are really necessary for daily usage. Considering OpenAI's `gpt-3.5-turbo-16k` and `gpt-4-32k` API, we think that 16K-32K might be an appropriate range for long-context usage, and thus we release 16K model series in this spirit. Note that, if you need longer context support, you can always refer to our script to extend context size via NTK method (24K-32K) without further tuning.
+
+### Question 12: Why does the Alpaca model reply that it is ChatGPT?
+
+Answer: **We did not add identity information during the training of Alpaca models.** In this context, the output largely depends on the content of training data. As we have used large-scale instruction data crawled from ChatGPT, the model tends to behave as if it is ChatGPT. You can construct identity data yourself and perform further fine-tuning on our models to customize your expected response.
