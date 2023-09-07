@@ -54,7 +54,7 @@
 
 ### 问题13：为什么`pt_lora_mdoel`或者`sft_lora_model`下的`adapter_model.bin`只有几百k？
 
-答：出现这种情况的原因是采用了deepspeed zero3训练。假如第50步中间模型的目录如下：
+答：出现这种情况的原因是采用了DeepSpeed ZeRO-3训练。假设第50步中间模型的目录如下：
 ```
 |-- checkpoint-50
     |-- global_step50
@@ -70,4 +70,4 @@
     |-- rng_state_0.pth
     ···
 ```
-则可以使用checkpoint-50文件夹下的`adapter_model.bin`进行合并。
+则可以使用`checkpoint-50`文件夹下的`adapter_model.bin`进行合并。
