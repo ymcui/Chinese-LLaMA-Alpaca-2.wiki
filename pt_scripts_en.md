@@ -72,6 +72,16 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_pt_with_peft.py \
     --ddp_find_unused_parameters False
 ```
 
+The explanation of parts of the parameters is as follows:
+
+* `--dataset_dir`: Directory of pre-training data, which can contain multiple plain text files ending with `txt`
+* `--data_cache_dir`: Specify a directory for storing data cache files
+* `--flash_attn`: FlashAttention-2 training enabled
+* `--load_in_kbits`: The selectable options are [16,8,4], which means using fp16 or 8-bit/4-bit quantization for model training. The default is fp16 training.
+The other listed training-related hyperparameters, especially the learning rate and parameters related to the total batch size, are for reference only. Please configure them according to the data situation and hardware conditions in actual use.
+
+### Supported Training Modes
+
 **【Must be carefully checked】** Below are the training modes supported by the script. Please pass `model_name_or_path` according to the corresponding situation. In this project, LLaMA-2 model and Alpaca-2 model use the same tokenizer, and no distinction is made. Modes not listed in the table are not supported. If you want to make modifications, please debug by yourself.
 
 | Purpose                                                     | model_name_or_path                  | tokenizer_name_or_path              | Final model vocabulary size |
@@ -80,14 +90,6 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_pt_with_peft.py \
 | Continue pre-training on new LoRA based on Chinese LLaMA-2  | HF format complete Chinese LLaMA-2  | Chinese LLaMA-2's tokenizer (55296) | 55296                       |
 | Continue pre-training on new LoRA based on Chinese Alpaca-2 | HF format complete Chinese Alpaca-2 | Chinese LLaMA-2's tokenizer (55296) | 55296                       |
 
-
-The explanation of other parts of the parameters is as follows:
-
-* `--dataset_dir`: Directory of pre-training data, which can contain multiple plain text files ending with `txt`
-* `--data_cache_dir`: Specify a directory for storing data cache files
-* `--flash_attn`: FlashAttention-2 training enabled
-* `--load_in_kbits`: The selectable options are [16,8,4], which means using fp16 or 8-bit/4-bit quantization for model training. The default is fp16 training.
-The other listed training-related hyperparameters, especially the learning rate and parameters related to the total batch size, are for reference only. Please configure them according to the data situation and hardware conditions in actual use.
 
 ### Tips to Save Memory
 

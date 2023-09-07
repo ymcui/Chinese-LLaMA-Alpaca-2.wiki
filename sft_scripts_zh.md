@@ -83,6 +83,8 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_sft_with_peft.py \
 * `--flash_attn`: 启用FlashAttention-2加速训练
 * `--load_in_kbits`: 可选择参数为16/8/4，即使用fp16或8bit/4bit量化进行模型训练，默认fp16训练。
 
+这里列出的其他训练相关超参数（尤其是学习率，以及和total batch size大小相关的参数）仅供参考。请在实际使用时根据数据情况以及硬件条件进行配置。
+
 Stanford Alpaca格式如下：
 ```
 [
@@ -92,6 +94,8 @@ Stanford Alpaca格式如下：
   ...
 ]
 ```
+
+### 支持的训练模模式
 
 该脚本支持以下训练模式。不支持未在表格中的模式，如要修改请自行debug。
 
@@ -103,7 +107,6 @@ Stanford Alpaca格式如下：
 | 基于Chinese-Alpaca-2训练全新的指令精调LoRA权重  |  完整（合并Chinese-Alapca-2-LoRA后）的HF格式Chinese-Alpaca-2模型 | 勿提供此参数，并且从脚本中删除 `--peft_path`  | 需设置`--lora_rank`、`--lora_alpha`、`--lora_dropout`、`--trainable`和`--modules_to_save`参数  |
 
 
-这里列出的其他训练相关超参数（尤其是学习率，以及和total batch size大小相关的参数）仅供参考。请在实际使用时根据数据情况以及硬件条件进行配置。
 
 ### 关于显存占用
 

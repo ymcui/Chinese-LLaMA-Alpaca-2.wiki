@@ -86,6 +86,9 @@ Some parameters are self-explanatory. Partial parameter explanations are as foll
 * `--flash_attn`: FlashAttention-2 training enabled
 * `--load_in_kbits`: The selectable options are 16/8/4, which means using fp16 or 8-bit/4-bit quantization for model training. The default is fp16 training.
 
+The other listed training-related hyperparameters (especially the learning rate, and parameters related to the total batch size) are for reference only. Please configure them according to the data situation and hardware conditions when actually using.
+
+
 The Stanford Alpaca format is as follows:
 
 ```
@@ -97,6 +100,8 @@ The Stanford Alpaca format is as follows:
 ]
 ```
 
+### Supported Training Modes
+
 The script supports the following training modes. Unsupported modes are not listed in the table, you will need to debug if you want to modify them.
 
 | Model                                                        | model_name_or_path                                           | peft_path                                                    | lora params                                                  |
@@ -106,8 +111,6 @@ The script supports the following training modes. Unsupported modes are not list
 | Training new instruction fine-tuning LoRA weights based on Chinese-LLaMA-2 | Complete (merged after Chinese-LLaMA-2-LoRA) HF format Chinese-LLaMA-2 model | Do not provide this parameter, and delete `--peft_path` from the script | Need to set `--lora_rank`, `--lora_alpha`, `--lora_dropout`, `--trainable`, and `--modules_to_save` parameters |
 | Training new instruction fine-tuning LoRA weights based on Chinese-Alpaca-2 | Complete (merged after Chinese-Alapca-2-LoRA) HF format Chinese-Alpaca-2 model | Do not provide this parameter, and delete `--peft_path` from the script | Need to set `--lora_rank`, `--lora_alpha`, `--lora_dropout`, `--trainable`, and `--modules_to_save` parameters |
 
-
-The other listed training-related hyperparameters (especially the learning rate, and parameters related to the total batch size) are for reference only. Please configure them according to the data situation and hardware conditions when actually using.
 
 ### VRAM Usage
 

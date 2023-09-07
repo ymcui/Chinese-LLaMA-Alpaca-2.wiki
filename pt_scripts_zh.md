@@ -71,6 +71,16 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_pt_with_peft.py \
     --ddp_find_unused_parameters False
 ```
 
+部分参数的解释如下：
+
+* `--dataset_dir`: 预训练数据的目录，可包含多个以`txt`结尾的纯文本文件
+* `--data_cache_dir`: 指定一个存放数据缓存文件的目录
+* `--flash_attn`: 启用FlashAttention-2加速训练
+* `--load_in_kbits`: 可选择参数为16/8/4，即使用fp16或8bit/4bit量化进行模型训练，默认fp16训练。
+
+这里列出的其他训练相关超参数，尤其是学习率以及和total batch size大小相关参数仅供参考。请在实际使用时根据数据情况以及硬件条件进行配置。
+
+### 支持的训练模式
 **【务必仔细核对】** 以下是脚本支持的训练模式，请根据相应情况传入`model_name_or_path`。本项目中LLaMA-2模型与Alpaca-2模型使用相同的tokenizer，不再进行区分。不支持未在表格中的模式，如要修改请自行debug。
 
 | 用途                               | model_name_or_path      | tokenizer_name_or_path               | 最终模型词表大小 |
@@ -79,15 +89,6 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_pt_with_peft.py \
 | 基于中文LLaMA-2，在新的LoRA上继续预训练   | HF格式的完整中文LLaMA-2       | 中文LLaMA-2的tokenizer（55296）  | 55296         |
 | 基于中文Alpaca-2，在新的LoRA上继续预训练  | HF格式的完整中文Alpaca-2      | 中文LLaMA-2的tokenizer（55296）  | 55296         |
 
-
-其他部分参数的解释如下：
-
-* `--dataset_dir`: 预训练数据的目录，可包含多个以`txt`结尾的纯文本文件
-* `--data_cache_dir`: 指定一个存放数据缓存文件的目录
-* `--flash_attn`: 启用FlashAttention-2加速训练
-* `--load_in_kbits`: 可选择参数为16/8/4，即使用fp16或8bit/4bit量化进行模型训练，默认fp16训练。
-
-这里列出的其他训练相关超参数，尤其是学习率以及和total batch size大小相关参数仅供参考。请在实际使用时根据数据情况以及硬件条件进行配置。
 
 ### 关于显存占用
 
