@@ -84,6 +84,7 @@ python scripts/inference/inference_hf.py \
 * `--draft_base_model {draft_base_model}`: Directory containing the LLaMA-2 small model weights and configuration files in HF format.
 * `--draft_lora_model {draft_lora_model}`: Directory of the Chinese LLaMA-2/Alpaca-2 LoRA files of the small model. If this parameter is not provided, only the model specified by `--base_model` will be loaded.
 * `--draft_model_load_in_8bit` or `--draft_model_load_in_4bit`: Load the small model in the 8bit or 4bit mode.
+* `--flash_attn`: use Flash-Attention to speed up inference.
 
 ### Web Graphical Interface
 
@@ -154,6 +155,7 @@ python scripts/inference/gradio_demo.py \
 * `--draft_base_model {draft_base_model}`: Directory containing the LLaMA-2 small model weights and configuration files in HF format.
 * `--draft_lora_model {draft_lora_model}`: Directory of the Chinese LLaMA-2/Alpaca-2 LoRA files of the small model. If this parameter is not provided, only the model specified by `--base_model` will be loaded.
 * `--draft_model_load_in_8bit` or `--draft_model_load_in_4bit`: Load the small model in the 8bit or 4bit mode.
+* `--flash_attn`: use Flash-Attention to speed up inference.
 
 ### Note
 
