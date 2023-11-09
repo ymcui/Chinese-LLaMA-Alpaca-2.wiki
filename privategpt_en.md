@@ -1,3 +1,5 @@
+## ⚠️ privateGPT has significant changes to their codebase. Please visit their repo for the latest doc.
+
 ## Multi-doc QA based on privateGPT
 
 [privateGPT](https://github.com/imartinez/privateGPT) is an open-source project based on [llama-cpp-python](https://github.com/abetlen/llama-cpp-python) and [LangChain](https://github.com/hwchase17/langchain), aiming to provide an interface for localized document analysis and interaction with large models for Q&A. Users can utilize privateGPT to analyze local documents and use large model files compatible with GPT4All or llama.cpp to ask and answer questions about document content, ensuring data localization and privacy. **This article introduces how to use privateGPT, taking the GGML format model in llama.cpp as an example.**
