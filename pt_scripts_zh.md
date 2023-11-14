@@ -66,6 +66,7 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_pt_with_peft.py \
     --modules_to_save ${modules_to_save} \
     --lora_dropout ${lora_dropout} \
     --torch_dtype float16 \
+    --save_safetensors False \
     --load_in_kbits 16 \
     --gradient_checkpointing \
     --ddp_find_unused_parameters False

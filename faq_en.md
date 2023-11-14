@@ -51,7 +51,7 @@ Answer: The long-context models are really necessary for daily usage. Considerin
 
 Answer: **We did not add identity information during the training of Alpaca models.** In this context, the output largely depends on the content of training data. As we have used large-scale instruction data crawled from ChatGPT, the model tends to behave as if it is ChatGPT. You can construct identity data yourself and perform further fine-tuning on our models to customize your expected response.
 
-### Question 13: Why is the `adapter_model.bin` in the `pt_lora_mdoel` or `sft_lora_model` folder only a few hundred kb?
+### Question 13: Why is the `adapter_model.bin` in the `pt_lora_model` or `sft_lora_model` folder only a few hundred kb?
 
 Answer: The reason for this is the use of DeepSpeed ZeRO-3 training. Suppose the directory of the intermediate model in step 50 is as follows:
 ```
