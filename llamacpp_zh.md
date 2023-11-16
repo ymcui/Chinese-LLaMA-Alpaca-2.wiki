@@ -33,8 +33,9 @@ $ make LLAMA_CUBLAS=1
 $ LLAMA_METAL=1 make
 ```
 
-
 ###  Step 2: 生成量化版本模型
+
+（💡 也可直接下载已量化好的gguf模型：[gguf模型](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/tree/main?tab=readme-ov-file#完整模型下载)）
 
 目前llama.cpp已支持`.pth`文件以及huggingface格式`.bin`的转换。将完整模型权重转换为GGML的FP16格式，生成文件路径为`zh-models/7B/ggml-model-f16.gguf`。进一步对FP16模型进行4-bit量化，生成量化模型文件路径为`zh-models/7B/ggml-model-q4_0.gguf`。不同量化方法的性能对比见本Wiki最后部分。
 

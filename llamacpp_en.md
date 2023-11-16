@@ -26,6 +26,8 @@ $ make
 
 ### Step 2: Generate a Quantized Version of the Model
 
+(💡 You can also directly download quantized model：[gguf models](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/blob/main/README_EN.md#full-model-download))
+
 Convert the full model weights (either `.pth` format or huggingface `.bin` format) to GGML's FP16 format, generating a file at `zh-models/7B/ggml-model-f16.gguf`. Further quantize the FP16 model to a 4-bit model, generating a quantized model file at `zh-models/7B/ggml-model-q4_0.gguf`. The performance comparison of different quantization methods can be found at the end of this wiki.
 
 ```bash
