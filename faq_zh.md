@@ -52,7 +52,7 @@
 
 答：**我们在训练Alpaca类模型的时候并没有加入任何身份数据**，因此模型的输出主要取决于SFT阶段的训练数据情况。由于SFT数据中添加了大量的ChatGPT爬取的数据，模型更倾向于拟合ChatGPT的行为，因此会回复自己是ChatGPT。建议用户不必纠结这一点，如有需要可以自行构造身份数据，在我们模型的基础上进一步精调。
 
-### 问题13：为什么`pt_lora_mdoel`或者`sft_lora_model`下的`adapter_model.bin`只有几百k？
+### 问题13：为什么`pt_lora_model`或者`sft_lora_model`下的`adapter_model.bin`只有几百k？
 
 答：出现这种情况的原因是采用了DeepSpeed ZeRO-3训练。假设第50步中间模型的目录如下：
 ```
