@@ -84,7 +84,8 @@ python scripts/inference/inference_hf.py \
 * `--draft_base_model {draft_base_model}`: 存放**HF格式**的LLaMA-2小模型权重和配置文件的目录
 * `--draft_lora_model {draft_lora_model}`: 小模型的LoRA文件目录。若不提供此参数，则只加载`--base_model`指定的模型
 * `--draft_model_load_in_8bit`或`--draft_model_load_in_4bit`: 使用8bit或4bit方式加载小模型，降低显存占用
-* `--flash_attn`: 使用Flash-Attention加速推理
+* `--use_flash_attention_2`: 使用Flash-Attention加速推理
+* `--use_ntk`: 使用dynamic-ntk扩展上下文窗口，不适用64K版本长上下文模型。
 
 
 ### Web图形界面交互形式

@@ -21,9 +21,9 @@ The hyperparameters and prompt templates in the examples are not optimal and are
 #### Environment
 
 ```
-pip install langchain==0.0.330
+pip install langchain==0.0.351
 pip install sentence_transformers==2.2.2
-pip install pydantic==2.4.2
+pip install pydantic==1.10.13
 pip install faiss-gpu==1.7.2
 ```
 
