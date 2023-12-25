@@ -51,7 +51,8 @@ python pred_llama2.py \
 * `--gpus ${gpus}`：Specify GPUs with this argument, such as `0,1`.
 * `--alpha ${alpha}`： The scaling factor of NTK method, usually set to `sequence_length / mdoel_context_length * 2 - 1`, or simply set to `auto`.
 * `--e`：Predict on the LongBench-E dataset. See the official documentation for details of LongBench-E.
-
+* `--use_flash_attention_2`: use Flash-Attention to speed up inference.
+* `--use_ntk`: Using dynamic-ntk to extend the context window. Does not work with the 64K version of the long context model.
 
 
 

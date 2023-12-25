@@ -53,6 +53,8 @@ python pred_llama2.py \
 * `--gpus ${gpus}`：如需指定特定的GPU，请使用此参数，如`0,1`。
 * `--alpha ${alpha}`： NTK上下文扩展方法系数。一般设为`待处理文本长度 / 模型上下文长度 * 2 - 1`。或更方便地设为`auto`即可。
 * `--e`：在LongBench-E数据集上进行预测。参考LongBench官方文档以了解LongBench-E的详细说明。
+* `--use_flash_attention_2`: 适用flash_attention_2进行推理加速
+* `--use_ntk`: 适用dynamic_ntk方法扩展上下文窗口。不适用于64K版长上下文模型。
 
 
 
