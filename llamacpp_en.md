@@ -26,6 +26,8 @@ $ make
 
 ### Step 2: Generate a Quantized Version of the Model
 
+(💡 You can also directly download quantized model：[gguf models](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/blob/main/README_EN.md#full-model-download))
+
 Convert the full model weights (either `.pth` format or huggingface `.bin` format) to GGML's FP16 format, generating a file at `zh-models/7B/ggml-model-f16.gguf`. Further quantize the FP16 model to a 4-bit model, generating a quantized model file at `zh-models/7B/ggml-model-q4_0.gguf`. The performance comparison of different quantization methods can be found at the end of this wiki.
 
 ```bash
@@ -35,12 +37,9 @@ $ ./quantize ./zh-models/7B/ggml-model-f16.gguf ./zh-models/7B/ggml-model-q4_0.g
 
 ### Step 3: Load and Start the Model
 
-Since the Alpaca-2 launched by this project uses the instruction template of Llama-2-chat, please first copy `scripts/llama-cpp/chat.sh` of this project to the root directory of llama.cpp. The content of the `chat.sh` file is as follows, and the chat template and some default parameters are nested inside, which can be modified according to the actual situation.
+Since the Alpaca-2 launched by this project uses the instruction template of Llama-2-chat, please first copy `scripts/llama-cpp/chat.sh` of this project to the root directory of llama.cpp. The content of the `chat.sh` file is as follows, and the chat template and some default parameters are nested inside, which can be modified according to the actual situation. The `--rope-scale` is no longer needed to be set manually, as it is explicitly considered in the conversion process. You can just load long-context model as a normal one.
 
 - GPU Inference: If compiled with Metal, just specify `-ngl 1`; if compiled with cuBLAS, specify the offload layers, e.g., `-ngl 40` means offloading 40 layers of model parameters to GPU
-- Loading long-context models (16K series):
-  - If debug info shows `llm_load_print_meta: freq_scale     = 0.25`, then you don't need to do anything.
-  - If debug info shows `llm_load_print_meta: freq_scale     =1.0`, then you have to specify `--rope-scale 4` in `./main`
 
 ```bash
 #!/bin/bash

@@ -33,8 +33,9 @@ $ make LLAMA_CUBLAS=1
 $ LLAMA_METAL=1 make
 ```
 
-
 ###  Step 2: 生成量化版本模型
+
+（💡 也可直接下载已量化好的gguf模型：[gguf模型](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/tree/main?tab=readme-ov-file#完整模型下载)）
 
 目前llama.cpp已支持`.pth`文件以及huggingface格式`.bin`的转换。将完整模型权重转换为GGML的FP16格式，生成文件路径为`zh-models/7B/ggml-model-f16.gguf`。进一步对FP16模型进行4-bit量化，生成量化模型文件路径为`zh-models/7B/ggml-model-q4_0.gguf`。不同量化方法的性能对比见本Wiki最后部分。
 
@@ -45,12 +46,9 @@ $ ./quantize ./zh-models/7B/ggml-model-f16.gguf ./zh-models/7B/ggml-model-q4_0.g
 
 ### Step 3: 加载并启动模型
 
-由于本项目推出的Alpaca-2使用了Llama-2-chat的指令模板，请首先将本项目的`scripts/llama-cpp/chat.sh`拷贝至llama.cpp的根目录。`chat.sh`文件的内容形如，内部嵌套了聊天模板和一些默认参数，可根据实际情况进行修改。
+由于本项目推出的Alpaca-2使用了Llama-2-chat的指令模板，请首先将本项目的`scripts/llama-cpp/chat.sh`拷贝至llama.cpp的根目录。`chat.sh`文件的内容形如，内部嵌套了聊天模板和一些默认参数，可根据实际情况进行修改。最新版llama.cpp已在转换模型时考虑了长上下文训练时的参数，因此加载长上下文版模型时无需手动设置`--rope-scale`参数。
 
 - GPU推理：通过Metal编译则只需在`./main`中指定`-ngl 1`；cuBLAS编译需要指定offload层数，例如`-ngl 40`表示offload 40层模型参数到GPU
-- 加载长上下文模型（16K）：
-  - 启动模型（`./main`）后debug信息中显示`llm_load_print_meta: freq_scale     = 0.25`，则表示模型转换时已载入相应超参，无需其他特殊设置
-  - 如果上述debug信息显示为`llm_load_print_meta: freq_scale     = 1.0`，则需在`./main`中额外指定`--rope-scale 4`
 
 
 ```bash
