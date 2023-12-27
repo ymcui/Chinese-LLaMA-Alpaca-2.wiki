@@ -42,4 +42,7 @@
 - **Training Scripts**
   - [Pre-training Scripts](./pt_scripts_en)
   - [Instruction Fine-tuning Scripts](./sft_scripts_en)
+- **Reinforcement Learning from Human Feedback**
+  - [Reward Modeling](./rm_en)
+  - [Reinforcement Learning](./rl_en)
 - [**FAQ**](./faq_en)
