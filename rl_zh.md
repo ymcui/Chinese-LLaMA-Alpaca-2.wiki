@@ -88,7 +88,11 @@ torchrun --nnodes ${nnodes} --node_rank \$RANK --master_addr \$MASTER_ADDR --mas
 
 ### 训练过程指标示例
 - Loss
+<img width="500" alt="loss" src="https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/assets/52285873/d031388b-c06f-4ec4-b002-8987249773e7">
+
 - Reward Score
+<img width="500" alt="reward" src="https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/assets/52285873/45590f25-910d-4fcf-b715-660dc12d9054">
+
 
 ## 生成实例
 
