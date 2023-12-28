@@ -10,7 +10,7 @@
 
 - Policy Model / Reference Model: 使用本项目开源的Chinese-Alpaca-2系列模型进行初始化，当前覆盖1.3B/7B两个版本
 - Reward Model / Critic Model: 使用Reward Modeling阶段训练得到的奖励模型进行初始化
-- 训练框架基于[DeepSpeed-Chat Step3](https://github.com/microsoft/DeepSpeedExamples/tree/master/applications/DeepSpeed-Chat/training/step3_rlhf_finetuning)进行开发，细节请参考其官方仓库
+- 训练框架基于[DeepSpeed-Chat Step3](https://github.com/microsoft/DeepSpeedExamples/tree/master/applications/DeepSpeed-Chat/training/step3_rlhf_finetuning)进行开发，细节及相关代码请参考其官方仓库
 - 训练数据基于奖励模型阶段约7万偏好数据和本项目SFT阶段使用的约500万指令数据进行采样，共计25.6K条query
 - 基于A40-48G*24训练，7B模型全程约221h，由于强化学习优化的不稳定性，建议间隔保存，选取最优checkpoint
 - 若DS-Chat官方deepspeed启动方式不支持，可参考下方训练脚本示例使用torchrun启动，main.py需进行相应修改；warmup逻辑、自定义数据集加载等逻辑可参照本项目SFT部分、DS-Chat项目自行调整
