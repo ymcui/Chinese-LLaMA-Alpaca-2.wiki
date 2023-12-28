@@ -1,4 +1,107 @@
-## ⚠️ 新privateGPT已重构代码，请访问官方网站了解最新流程
+## 基于privateGPT的多文档问答
+
+[privateGPT](https://github.com/imartinez/privateGPT) 是一个开源项目，可以本地私有化部署，在不联网的情况下导入个人私有文档，然后像使用ChatGPT一样以自然语言的方式向文档提出问题，还可以搜索文档并进行对话。**新版本只支持llama.cpp中的GGML格式模型。目前对于中文文档的问答还有BUG**
+
+## 环境配置
+
+如果你是UNIX (macOS或Linux)系统，且已经安装了python3.11环境，只需要以下几行代码就可以创建好使用环境
+```
+git clone https://github.com/imartinez/privateGPT && cd privateGPT && \
+python3.11 -m venv .venv && source .venv/bin/activate && \
+pip install --upgrade pip poetry && poetry install --with ui,local
+```
+
+## 模型配置
+
+修改privateGPT根目录下的settings.yaml文件，完整内容如下：
+```
+# The default configuration file.
+# More information about configuration can be found in the documentation: https://docs.privategpt.dev/
+# Syntax in `private_pgt/settings/settings.py`
+server:
+  env_name: ${APP_ENV:prod}
+  port: ${PORT:8001}
+  cors:
+    enabled: false
+    allow_origins: ["*"]
+    allow_methods: ["*"]
+    allow_headers: ["*"]
+  auth:
+    enabled: false
+    # python -c 'import base64; print("Basic " + base64.b64encode("secret:key".encode()).decode())'
+    # 'secret' is the username and 'key' is the password for basic auth by default
+    # If the auth is enabled, this value must be set in the "Authorization" header of the request.
+    secret: "Basic c2VjcmV0OmtleQ=="
+
+data:
+  local_data_folder: local_data/
+
+ui:
+  enabled: true
+  path: /
+  default_chat_system_prompt: "You are a helpful assistant. 你是一个乐于助人的助手。"
+  default_query_system_prompt: >
+    You can only answer questions about the provided context. 
+    If you know the answer but it is not based in the provided context, don't provide 
+    the answer, just state the answer is not in the context provided.
+
+llm:
+  mode: local
+  # Should be matching the selected model
+  max_new_tokens: 512
+  context_window: 4096
+  tokenizer: hfl/chinese-alpaca-2-7b
+
+embedding:
+  # Should be matching the value above in most cases
+  mode: local
+  ingest_mode: simple
+
+vectorstore:
+  database: qdrant
+
+qdrant:
+  path: local_data/private_gpt/qdrant
+
+local:
+  prompt_style: llama2
+  llm_hf_repo_id: hfl/chinese-alpaca-2-7b-gguf
+  llm_hf_model_file: ggml-model-q4_k.gguf
+  embedding_hf_model_name: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+
+sagemaker:
+  llm_endpoint_name: huggingface-pytorch-tgi-inference-2023-09-25-19-53-32-140
+  embedding_endpoint_name: huggingface-pytorch-inference-2023-11-03-07-41-36-479
+
+openai:
+  api_key: ${OPENAI_API_KEY:}
+  model: gpt-3.5-turbo
+```
+
+## 下载相关权重
+
+运行以下命令，privateGPT会根据上述`settings.yaml`中配置的model和tokenizer下载相应权重到`models`下
+```
+./scripts/setup
+```
+
+## 启动privateGPT
+启动privateGPT API服务器和grado UI
+```
+poetry run python3.11 -m private_gpt
+```
+
+## 开始使用
+
+在浏览器窗口中打开`http://localhost:8001/`即可使用privateGPT对话并针对文档进行问答了。
+
+![Alt text](image.png)
+## ⚠️ 注意事项
+- privateGPT改版后，使用文档尚未完善，使用中可能存在未预知的问题，更详细的内容和用法请参考privateGPT官方目录：https://github.com/imartinez/privateGPT
+- 新版privateGPT对中文文档的处理存在一些问题，如保存的数据库信息是乱码，文档问答时存在乱回复、与文档无联系等问题，反之英文文档则无此问题。大家有其它使用问题欢迎在[issue](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/issues)/[discussions](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/discussions)或[原privateGPT repo](https://github.com/imartinez/privateGPT)下提出，促进社区的完善。
+<details>
+<summary>旧版privateGPT适配流程</summary>
+<!-- <pre><code> -->
 
 ## 基于privateGPT的多文档问答
 
@@ -249,3 +352,6 @@ Enter a query: 马斯克此次访华可能有什么目的？
 ```
 
 相关示例代码参考 >>> [scripts/privategpt/privateGPT_refine.py](https://github.com/ymcui/Chinese-LLaMA-Alpaca-2/tree/main/scripts/privategpt/privateGPT_refine.py)
+System.out.println("Hello to see U!");
+<!-- </code></pre> -->
+</details>
