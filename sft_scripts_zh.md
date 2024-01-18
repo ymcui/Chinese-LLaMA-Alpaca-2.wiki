@@ -81,7 +81,7 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_sft_with_peft.py \
 * `--tokenizer_name_or_path`: Chinese-LLaMA-2 tokenizer所在的目录。⚠️ **本项目中LLaMA-2模型与Alpaca-2模型使用相同的tokenizer，不再进行区分。**
 * `--dataset_dir`: 指令精调数据的目录，包含一个或多个以`json`结尾的Stanford Alpaca格式的指令精调数据文件
 * `--validation_file`: 用作验证集的**单个指令精调文件**，以`json`结尾，同样遵循Stanford Alpaca格式
-* `--flash_attn`: 启用FlashAttention-2加速训练
+* `--use_flash_attention_2`: 启用FlashAttention-2加速训练
 * `--load_in_kbits`: 可选择参数为16/8/4，即使用fp16或8bit/4bit量化进行模型训练，默认fp16训练。
 
 这里列出的其他训练相关超参数（尤其是学习率，以及和total batch size大小相关的参数）仅供参考。请在实际使用时根据数据情况以及硬件条件进行配置。
