@@ -77,7 +77,7 @@ The explanation of parts of the parameters is as follows:
 
 * `--dataset_dir`: Directory of pre-training data, which can contain multiple plain text files ending with `txt`
 * `--data_cache_dir`: Specify a directory for storing data cache files
-* `--flash_attn`: FlashAttention-2 training enabled
+* `--use_flash_attention_2`: FlashAttention-2 training enabled
 * `--load_in_kbits`: The selectable options are [16,8,4], which means using fp16 or 8-bit/4-bit quantization for model training. The default is fp16 training.
 The other listed training-related hyperparameters, especially the learning rate and parameters related to the total batch size, are for reference only. Please configure them according to the data situation and hardware conditions in actual use.
 
