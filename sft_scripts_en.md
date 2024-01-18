@@ -84,7 +84,7 @@ Some parameters are self-explanatory. Partial parameter explanations are as foll
 * `--tokenizer_name_or_path`: Directory containing the Chinese-LLaMA-2 tokenizer. ⚠️ **In this project, the LLaMA-2 model and Alpaca-2 model use the same tokenizer, they are not distinguished anymore.**
 * `--dataset_dir`: Directory containing the instruction fine-tuning data, including one or more instruction fine-tuning data files in the Stanford Alpaca format ending with `json`.
 * `--validation_file`: The **single instruction fine-tuning file** used for the validation set, also in the Stanford Alpaca format and ending with `json`.
-* `--flash_attn`: FlashAttention-2 training enabled
+* `--use_flash_attention_2`: FlashAttention-2 training enabled
 * `--load_in_kbits`: The selectable options are 16/8/4, which means using fp16 or 8-bit/4-bit quantization for model training. The default is fp16 training.
 
 The other listed training-related hyperparameters (especially the learning rate, and parameters related to the total batch size) are for reference only. Please configure them according to the data situation and hardware conditions when actually using.
