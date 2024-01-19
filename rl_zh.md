@@ -72,7 +72,7 @@ torchrun --nnodes ${nnodes} --node_rank \$RANK --master_addr \$MASTER_ADDR --mas
    --critic_gradient_checkpointing \
    --offload_reference_model \
    --actor_dropout 0.0 \
-   --warmup_rate ${warmup_rate} \ # add by ourselves
+   --warmup_rate ${warmup_rate} \ # add by ourselves, you can just use `num_warmup_steps` in the DS-Chat script instead
    --deepspeed --seed 1234 \
    --actor_zero_stage ${ACTOR_ZERO_STAGE} \
    --critic_zero_stage ${CRITIC_ZERO_STAGE} \
