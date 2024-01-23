@@ -39,7 +39,7 @@ $ ./quantize ./zh-models/7B/ggml-model-f16.gguf ./zh-models/7B/ggml-model-q4_0.g
 
 Since the Alpaca-2 launched by this project uses the instruction template of Llama-2-chat, please first copy `scripts/llama-cpp/chat.sh` of this project to the root directory of llama.cpp. The content of the `chat.sh` file is as follows, and the chat template and some default parameters are nested inside, which can be modified according to the actual situation. The `--rope-scale` is no longer needed to be set manually, as it is explicitly considered in the conversion process. You can just load long-context model as a normal one.
 
-- GPU Inference: If compiled with Metal, just specify `-ngl 1`; if compiled with cuBLAS, specify the offload layers, e.g., `-ngl 40` means offloading 40 layers of model parameters to GPU
+- GPU Inference: if compiled with cuBLAS/Metal, specify the offload layers, e.g., `-ngl 40` means offloading 40 layers of model parameters to GPU
 
 ```bash
 #!/bin/bash
@@ -118,7 +118,7 @@ llama.cpp also provides the functionality to set up a server, which can be used 
 To launch the server, run the following command. The binary file `./server` is in the root directory of llama.cpp, and the service listens on `127.0.0.1:8080` by default. Here, you specify the model path and the context window size. If you need to use GPU decoding, you can also specify the `-ngl` parameter.
 
 ```bash
-$ ./server -m ./zh-models/7B/ggml-model-q4_0.gguf -c 4096 -ngl 1
+$ ./server -m ./zh-models/7B/ggml-model-q4_0.gguf -c 4096 -ngl 999
 ```
 
 After the service is launched, you can call it in various ways, such as using the `curl` command. Here is an example script (also located in `scripts/llamacpp/server_curl_example.sh`) that wraps the Alpaca-2 template and uses the `curl` command for API access.

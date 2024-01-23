@@ -48,7 +48,7 @@ $ ./quantize ./zh-models/7B/ggml-model-f16.gguf ./zh-models/7B/ggml-model-q4_0.g
 
 由于本项目推出的Alpaca-2使用了Llama-2-chat的指令模板，请首先将本项目的`scripts/llama-cpp/chat.sh`拷贝至llama.cpp的根目录。`chat.sh`文件的内容形如，内部嵌套了聊天模板和一些默认参数，可根据实际情况进行修改。最新版llama.cpp已在转换模型时考虑了长上下文训练时的参数，因此加载长上下文版模型时无需手动设置`--rope-scale`参数。
 
-- GPU推理：通过Metal编译则只需在`./main`中指定`-ngl 1`；cuBLAS编译需要指定offload层数，例如`-ngl 40`表示offload 40层模型参数到GPU
+- GPU推理：cuBLAS/Metal编译需要指定offload层数，在`./main`中指定例如`-ngl 40`表示offload 40层模型参数到GPU
 
 
 ```bash
@@ -105,7 +105,7 @@ $ ./chat.sh zh-models/7B/ggml-model-q4_0.gguf '请列举5条文明乘车的建�
 测试命令：
 
 ```bash
-$ ./perplexity -m zh-models/7B/ggml-model-q4_0.gguf -f test.txt -c 4096 -ngl 1
+$ ./perplexity -m zh-models/7B/ggml-model-q4_0.gguf -f test.txt -c 4096 -ngl 999
 ```
 
 #### Chinese-LLaMA-2-7B
@@ -134,7 +134,7 @@ llama.cpp还提供架设server的功能，用于API调用、架设简易demo等�
 运行以下命令启动server，二进制文件`./server`在llama.cpp根目录，服务默认监听`127.0.0.1:8080`。这里指定模型路径、上下文窗口大小。如果需要使用GPU解码，也可指定`-ngl`参数。
 
 ```bash
-$ ./server -m ./zh-models/7B/ggml-model-q4_0.gguf -c 4096 -ngl 1
+$ ./server -m ./zh-models/7B/ggml-model-q4_0.gguf -c 4096 -ngl 999
 ```
 
 服务启动后，即可通过多种方式进行调用，例如利用`curl`命令。以下是一个示例脚本（同时存放在`scripts/llamacpp/server_curl_example.sh`），将Alpaca-2的模板进行包装并利用`curl`命令进行API访问。
