@@ -125,4 +125,10 @@ Please refer to the following launch method:
 
 ```bash
 torchrun \
-  --nnodes ${num_nodes}
+  --nnodes ${num_nodes} \
+  --nproc_per_node ${num_gpu_per_node} 
+  --node_rank ${node_rank} \
+  --master_addr ${master_addr} \
+  --master_port ${master_port} \
+  run_clm_sft_with_peft.py \
+  ```
